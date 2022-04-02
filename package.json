@@ -1,0 +1,30 @@
+{
+  "name": "thedegeneratebot",
+  "version": "0.0.0",
+  "description": "The last discord bot you will ever need.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DegenDwarfs/TheDegenerateBot.git"
+  },
+  "author": "Teufel",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/DegenDwarfs/TheDegenerateBot/issues"
+  },
+  "homepage": "https://github.com/DegenDwarfs/TheDegenerateBot#readme",
+  "dependencies": {
+    "discord.js": "^13.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^17.0.23",
+    "@typescript-eslint/eslint-plugin": "^5.17.0",
+    "@typescript-eslint/parser": "^5.17.0",
+    "eslint": "^8.12.0",
+    "ts-node": "^10.7.0",
+    "typescript": "^4.6.3"
+  }
+}

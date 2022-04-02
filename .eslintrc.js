@@ -1,9 +1,17 @@
 module.exports = {
-    root: true,
-    parser: '@typescript-eslint/parser',
-    plugins: [
-      '@typescript-eslint',
-    ],
-    extends: [
-        'airbnb-typescript',],
-  };
+  root: true,
+  parser: "@typescript-eslint/parser",
+  plugins: [
+    "@typescript-eslint",
+  ],
+  extends: [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+  ],
+  rules: {
+    "semi": "off",
+    "@typescript-eslint/semi": ["error"],
+    "quotes": "off",
+    "@typescript-eslint/quotes": ["error"],
+  }
+};

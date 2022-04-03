@@ -1,5 +1,5 @@
 import { Guild } from "discord.js";
-import { Command } from "../Command";
+import { Command } from "../datamodel/Command";
 import { degenDwarfDiscordGuildID } from "../utilities/dotenv";
 import { Commands, DegenDwarfCommands } from "../Commands";
 

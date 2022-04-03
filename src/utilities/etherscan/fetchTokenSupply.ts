@@ -1,17 +1,21 @@
 import fetch from "node-fetch";
 import { mintAddress } from "../dotenv";
-import { Action, buildEtherscanURL, Module } from "./buildEtherscanURL";
+import { Action, buildEtherscanURL, EtherscanResponse, isOk, Module } from "./buildEtherscanURL";
 
-export async function fetchTokenSupply() {
+interface TokenSupplyResponse extends EtherscanResponse {
+    result: number
+}
+
+export async function fetchTokenSupply(): Promise<number> {
     const url = buildEtherscanURL(Module.stats, Action.tokensupply, mintAddress);
     const response = await fetch(url);
 
     if (response.status !== 200) {
         throw new Error("Unable to fetch token supply.");
     }
-    const { status, message, result } = await response.json();
-    if (status === "1" && message === "OK") {
-        return result;
+    const jsonResponse: TokenSupplyResponse = await response.json();
+    if (isOk(jsonResponse)) {
+        return jsonResponse.result;
     }
     throw new Error("Unable to parse token supply to json.");
 }

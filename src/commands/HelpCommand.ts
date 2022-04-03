@@ -1,5 +1,5 @@
 import { BaseCommandInteraction } from "discord.js";
-import { Command } from "src/Command";
+import { Command } from "src/datamodel/Command";
 
 export const HelpCommand: Command = {
     name: "help",

@@ -1,6 +1,6 @@
 import { Constants, Guild } from "discord.js";
 import { setGuildCommands } from "../setup/setGuildCommands";
-import { Event } from "../Event";
+import { Event } from "../datamodel/Event";
 import { log } from "../utilities/log";
 
 export const GuildCreateEvent: Event = {

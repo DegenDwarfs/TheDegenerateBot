@@ -1,6 +1,6 @@
 import { Client, Constants } from "discord.js";
 import { log } from "../utilities/log";
-import { Event } from "../Event";
+import { Event } from "../datamodel/Event";
 import { setGuildCommands } from "../setup/setGuildCommands";
 import { setStatus } from "../setup/setStatus";
 

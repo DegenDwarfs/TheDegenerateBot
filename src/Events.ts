@@ -1,4 +1,4 @@
-import { Event } from "./Event";
+import { Event } from "./datamodel/Event";
 import { GuildCreateEvent } from "./events/GuildCreateEvent";
 import { InteractionCreateEvent } from "./events/InteractionCreateEvent";
 import { MessageCreateEvent } from "./events/MessageCreateEvent";

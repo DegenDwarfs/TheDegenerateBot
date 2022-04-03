@@ -1,14 +1,14 @@
 import { BaseCommandInteraction, Constants } from "discord.js";
-import { Event } from "../Event";
-import { Commands } from "../Commands";
+import { Event } from "../datamodel/Event";
+import { DegenDwarfCommands } from "../Commands";
 
 export const InteractionCreateEvent: Event = {
     name: Constants.Events.INTERACTION_CREATE,
-    once: true,
+    once: false,
     execute: async(interaction: BaseCommandInteraction) => {
         if (!interaction.isCommand()) return;
 
-        const command = Commands.find(c => c.name === interaction.commandName);
+        const command = DegenDwarfCommands.find(c => c.name === interaction.commandName);
         if (!command) return;
         
         try {

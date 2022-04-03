@@ -1,5 +1,5 @@
 import { Constants, Message } from "discord.js";
-import { Event } from "../Event";
+import { Event } from "../datamodel/Event";
 
 export const MessageCreateEvent: Event = {
     name: Constants.Events.MESSAGE_CREATE,

@@ -18,3 +18,12 @@ export function buildEtherscanURL(module: Module, action: Action, address?: stri
         return `${api}?module=${module}&action=${action}&apikey=${etherscanAPIKey}`;
     }
 }
+
+export interface EtherscanResponse {
+    status: string;
+    message: string;
+}
+
+export function isOk(response: EtherscanResponse): boolean {
+    return response.status === "1" && response.message === "OK";
+}

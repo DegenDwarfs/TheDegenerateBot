@@ -1,10 +1,10 @@
 import { Constants } from "discord.js";
-import { Gas } from "../utilities/etherscan/Gas";
+import { Gas } from "../datamodel/Gas";
 import { client } from "../utilities/client";
 import { fetchGas } from "../utilities/etherscan/fetchGas";
 import { fetchTokenSupply } from "../utilities/etherscan/fetchTokenSupply";
 import { log } from "../utilities/log";
-import { Stats } from "../utilities/opensea/Stats";
+import { Stats } from "../datamodel/Stats";
 import { fetchStats } from "../utilities/opensea/fetchStats";
 
 let currentStatus = 0;

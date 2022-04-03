@@ -1,22 +1,32 @@
 import fetch from "node-fetch";
-import { Action, buildEtherscanURL, Module } from "./buildEtherscanURL";
-import { Gas } from "./Gas";
+import { Action, buildEtherscanURL, EtherscanResponse, isOk, Module } from "./buildEtherscanURL";
+import { Gas } from "../../datamodel/Gas";
 
-export async function fetchGas() {
+interface ServerGas {
+    SafeGasPrice: string
+    ProposeGasPrice: string
+    FastGasPrice: string
+}
+
+interface GasResponse extends EtherscanResponse {
+    result: ServerGas
+}
+
+export async function fetchGas(): Promise<Gas> {
     const url = buildEtherscanURL(Module.gastracker, Action.gasoracle);
     const response = await fetch(url);
     
     if (response.status !== 200) {
         throw new Error("Unable to fetch gas.");
     }
-    const { status, message, result } = await response.json();
-    if (status === "1" && message === "OK") {
-        const returnValue: Gas = {
+    const jsonResponse: GasResponse = await response.json();
+    if (isOk(jsonResponse)) {
+        const result = jsonResponse.result;
+        return {
             slow: result.SafeGasPrice,
             normal: result.ProposeGasPrice,
             fast: result.FastGasPrice
         };
-        return returnValue;
 	}
     throw new Error("Unable to parse gas to json.");
 }

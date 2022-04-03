@@ -1,19 +1,26 @@
 import fetch from "node-fetch";
-import { Stats } from "./Stats";
+import { Stats } from "../../datamodel/Stats";
 
-export async function fetchStats() {
+interface ServerStats {
+    floor_price: number
+}
+
+interface StatsResponse {
+    stats: ServerStats
+}
+
+export async function fetchStats(): Promise<Stats> {
     const url = "https://api.opensea.io/api/v1/collection/degendwarfs/stats";
     const response = await fetch(url);
     
     if (response.status !== 200) {
         throw new Error("Unable to fetch stats.");
     }
-    const { stats } = await response.json();
-    if (stats) {
-        const returnValue: Stats = {
-            floorPrice: stats.floor_price
+    const jsonResponse: StatsResponse = await response.json();
+    if (jsonResponse) {
+        return {
+            floorPrice: jsonResponse.stats.floor_price
         };
-        return returnValue;
 	}
     throw new Error("Unable to parse stats to json.");
 }

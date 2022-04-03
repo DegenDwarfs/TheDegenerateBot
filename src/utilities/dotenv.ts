@@ -1,7 +1,10 @@
 import dotenv = require("dotenv");
 dotenv.config();
 
-export const botToken = process.env.BOT_TOKEN;
-export const etherscanAPI = process.env.ETHERSCAN_API;
+export const botTokenID = process.env.BOT_TOKEN_ID;
+export const etherscanAPIKey = process.env.ETHERSCAN_API_KEY;
+export const degenDwarfDiscordGuildID = process.env.DEGEN_DWARF_DISCORD_GUILD_ID;
+export const dmLogUserID = process.env.DM_LOG_USER_ID;
+export const mintAddress = "0x9091C144218D3Ab99C716833404B74A87aea4c74";
 
 

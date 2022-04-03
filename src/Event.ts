@@ -1,5 +1,5 @@
 export interface Event {
     name: string
-    once: boolean
+    once: boolean = false
     execute: (...args) => void
 }

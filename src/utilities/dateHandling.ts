@@ -1,4 +1,4 @@
-import { listTimeZones } from "timezone-support";
+import { findTimeZone, listTimeZones } from "timezone-support";
 import levenshtein = require("js-levenshtein");
 
 export const timeRegEx = new RegExp("[0-2]?[0-9]:[0-5]?[0-9]");
@@ -11,7 +11,7 @@ interface LevenShtreinTimezone {
     divergence: number
 }
 
-export function guessClosestTimezones(invalidTimezone: string) {
+function guessClosestTimezones(invalidTimezone: string) {
     let lowest = 999;
     const mappedTimezones: LevenShtreinTimezone[] = [];
 	listTimeZones().forEach(tz => {
@@ -30,4 +30,16 @@ export function guessClosestTimezones(invalidTimezone: string) {
 		}
 	});
 	return returnString;
+}
+
+export function processTimezone(potentialTimezone: string): string {
+	try {
+		const foundTimezone = findTimeZone(potentialTimezone);
+		if (timezoneRegEx.test(foundTimezone.name)) {
+			return foundTimezone.name;
+		} 
+		throw new Error(guessClosestTimezones(potentialTimezone));
+	} catch {
+		throw new Error(guessClosestTimezones(potentialTimezone));
+	}
 }

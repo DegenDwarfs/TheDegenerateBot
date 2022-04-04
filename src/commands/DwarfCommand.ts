@@ -1,4 +1,4 @@
-import { BaseCommandInteraction, Constants } from "discord.js";
+import { CommandInteraction, Constants } from "discord.js";
 import { Command } from "../datamodel/Command";
 import { dwarfProperties } from "../replies/dwarfCommand/dwarfProperties";
 
@@ -22,9 +22,7 @@ export const DwarfCommand: Command = {
         }
     ],
     permissions: () => { return []; },
-    execute: async (interaction: BaseCommandInteraction) => {
-        if (!interaction.isCommand()) return;
-
+    execute: async (interaction: CommandInteraction) => {
         if (interaction.options.getSubcommand() === "properties") {
             dwarfProperties(interaction);
         }

@@ -1,4 +1,4 @@
-import { BaseCommandInteraction } from "discord.js";
+import { CommandInteraction } from "discord.js";
 import { Command } from "src/datamodel/Command";
 
 export const HelpCommand: Command = {
@@ -6,7 +6,7 @@ export const HelpCommand: Command = {
     description: "Returns helpful information around the commands and bot functionality.",
     defaultPermission: true,
     permissions: () => { return []; },
-    execute: async (interaction: BaseCommandInteraction) => {
+    execute: async (interaction: CommandInteraction) => {
         return interaction.reply({ content: "TODO HELP" });
     }
 };

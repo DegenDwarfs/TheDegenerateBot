@@ -2,6 +2,7 @@ import { Command } from "./datamodel/Command";
 import { HelpCommand } from "./commands/HelpCommand";
 import { DwarfCommand } from "./commands/DwarfCommand";
 import { TimestampCommand } from "./commands/TimestampCommand";
+import { TimezoneCommand } from "./commands/TimezoneCommand";
 
-export const Commands: Command[] = [HelpCommand, TimestampCommand];
+export const Commands: Command[] = [HelpCommand, TimestampCommand, TimezoneCommand];
 export const DegenDwarfCommands: Command[] = Commands.concat([DwarfCommand]);

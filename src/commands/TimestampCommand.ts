@@ -1,4 +1,4 @@
-import { BaseCommandInteraction, Constants } from "discord.js";
+import { CommandInteraction, Constants } from "discord.js";
 import { Command } from "../datamodel/Command";
 import { timestamp } from "../replies/timestampCommand/timestamp";
 
@@ -25,7 +25,7 @@ export const TimestampCommand: Command = {
         }
     ],
     permissions: () => { return []; },
-    execute: async (interaction: BaseCommandInteraction) => {
+    execute: async (interaction: CommandInteraction) => {
         timestamp(interaction);
     }
 };

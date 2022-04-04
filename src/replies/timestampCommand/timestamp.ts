@@ -1,12 +1,9 @@
-import { BaseCommandInteraction } from "discord.js";
-import { dateRegEx, guessClosestTimezones, timeRegEx, timezoneRegEx } from "../../utilities/dateHandling";
-import { findTimeZone } from "timezone-support";
+import { CommandInteraction } from "discord.js";
+import { dateRegEx, processTimezone, timeRegEx } from "../../utilities/dateHandling";
 import { parseFromTimeZone } from "date-fns-timezone";
 import { time } from "@discordjs/builders";
 
-export async function timestamp(interaction: BaseCommandInteraction) {
-    if (!interaction.isCommand()) return;
-
+export async function timestamp(interaction: CommandInteraction) {
     const iTime = interaction.options.getString("time");
     if (!iTime) return interaction.reply({ content: "Please provide a non-empty time", ephemeral: true });
     if (!timeRegEx.test(iTime)) return interaction.reply({ content: "The time format is `H:m` (24h).", ephemeral: true });
@@ -25,14 +22,10 @@ export async function timestamp(interaction: BaseCommandInteraction) {
     const iTimezone = interaction.options.getString("timezone");
     if (iTimezone) {
         try {
-            const foundTimezone = findTimeZone(iTimezone);
-            if (timezoneRegEx.test(foundTimezone.name)) {
-                timezone = foundTimezone.name;
-            } else {
-                return interaction.reply({ content: guessClosestTimezones(iTimezone), ephemeral: true });
-            }
-        } catch {
-            return interaction.reply({ content: guessClosestTimezones(iTimezone), ephemeral: true });
+            timezone = processTimezone(iTimezone);
+        } catch (error) {
+            if (!(error instanceof Error)) { throw error; }
+            return interaction.reply({ content: error.message, ephemeral: true });
         }
     } else {
         timezone = "UTC";

@@ -1,10 +1,9 @@
-import { BaseCommandInteraction, MessageEmbed } from "discord.js";
+import { CommandInteraction, MessageEmbed } from "discord.js";
 import { mintAddress } from "../../utilities/dotenv";
 import { Dwarf } from "../../datamodel/Dwarf";
 import { fetchDwarf } from "../../utilities/dwarfData/fetchDwarf";
 
-export async function dwarfProperties(interaction: BaseCommandInteraction) {
-    if (!interaction.isCommand()) return;
+export async function dwarfProperties(interaction: CommandInteraction) {
     await interaction.deferReply();
     
     const dwarfNumber = interaction.options.getInteger("dwarfnumber");

@@ -6,13 +6,11 @@ export async function replaceOriginalMessage(interaction: ButtonInteraction) {
     if (!botMessage) return;
     const userMessage: Message | undefined = await botMessage.fetchReference();
     if (userMessage) {
-        if (interaction.user.id !== userMessage.author.id) {
-            interaction.reply({ content: "This is not your message to decide on.", ephemeral: true });
-        } else {
-            userMessage.delete();
-            const embed = await createReplyEmbed(userMessage);
-            botMessage.channel.send({ embeds: [embed] });
-        }
+        if (interaction.user.id !== userMessage.author.id) return;
+
+        userMessage.delete();
+        const embed = await createReplyEmbed(userMessage);
+        botMessage.channel.send({ embeds: [embed] });
     }
     botMessage.delete();
 }

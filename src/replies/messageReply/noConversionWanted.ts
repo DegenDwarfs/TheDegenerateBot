@@ -5,9 +5,7 @@ export async function noConversionWanted(interaction: ButtonInteraction) {
     if (!botMessage) return;
     const userMessage: Message | undefined = await botMessage.fetchReference();
     if (userMessage) {
-        if (interaction.user.id !== userMessage.author.id) {
-            interaction.reply({ content: "This is not your message to decide on.", ephemeral: true });
-        }
+        if (interaction.user.id !== userMessage.author.id) return;
     }
     botMessage.delete();
 }

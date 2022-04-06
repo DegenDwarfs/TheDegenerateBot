@@ -30,7 +30,16 @@ export async function timestamp(interaction: CommandInteraction) {
             return interaction.reply({ content: error.message, ephemeral: true });
         }
     } else {
-        timezone = "UTC";
+        if (interaction.guildId) {
+            const userTimezone = await timezonesDB(interaction.guildId).get(interaction.user.id);
+            if (userTimezone) {
+                timezone = userTimezone;
+            } else {
+                timezone = "UTC";
+            }
+        } else {
+            timezone = "UTC";
+        }
     }
 
     const parsedDate = parseFromTimeZone(`${date} ${iTime}`, "D.M.YYYY H:m", { timeZone: timezone });

@@ -34,7 +34,7 @@ export async function createReplyEmbed(message: Message): Promise<MessageEmbed> 
             description = description.replace(
                 timeRegEx, (match) => time(
                     parseFromTimeZone(
-                        `${date.getDate()}.${date.getMonth()}.${date.getFullYear()} ${match}`,
+                        `${date.getDate()}.${date.getMonth() + 1}.${date.getFullYear()} ${match}`,
                         "D.M.YYYY H:m",
                         { timeZone: timezone },
                     ), TimestampStyles.ShortTime,

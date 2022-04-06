@@ -6,7 +6,7 @@ import { Commands, DegenDwarfCommands } from "../Commands";
 export async function setGuildCommands(guild: Guild) {
     if (guild.id === degenDwarfDiscordGuildID) {
         setGuildCommandPermissions(guild, DegenDwarfCommands);
-        // guild.commands.set(DegenDwarfCommands);
+        guild.commands.set(DegenDwarfCommands);
     } else {
         guild.commands.set(Commands);
         await setGuildCommandPermissions(guild, Commands);

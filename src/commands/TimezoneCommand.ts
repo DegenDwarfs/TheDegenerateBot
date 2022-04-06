@@ -8,6 +8,15 @@ import { Command } from "src/datamodel/Command";
 import { deleteTimezone } from "../replies/timezoneCommand/deleteTimezone";
 import { setTimezone } from "../replies/timezoneCommand/setTimezone";
 
+export enum TimezoneCommandOptionsName {
+    //Subcommands
+    set = "set",
+    delete = "delete",
+
+    // Parameters
+    timezone = "timezone"
+}
+
 const timezoneOption: ApplicationCommandChoicesData = {
     name: "timezone",
     description: "The timezone you want to use for the conversions.",
@@ -16,7 +25,7 @@ const timezoneOption: ApplicationCommandChoicesData = {
 };
 
 const setTimezoneSubcommand: ApplicationCommandSubCommandData = {
-    name: "set",
+    name: TimezoneCommandOptionsName.set,
     description: "Set your local timezone.",
     type: Constants.ApplicationCommandOptionTypes.SUB_COMMAND,
     options: [
@@ -25,13 +34,13 @@ const setTimezoneSubcommand: ApplicationCommandSubCommandData = {
 };
 
 const deleteTimezoneSubcommand: ApplicationCommandSubCommandData = {
-    name: "delete",
+    name: TimezoneCommandOptionsName.delete,
     description: "Delete your local timezone.",
     type: Constants.ApplicationCommandOptionTypes.SUB_COMMAND
 };
 
 export const TimezoneCommand: Command = {
-    name: "timezone",
+    name: TimezoneCommandOptionsName.timezone,
     description: "Set/Delete your local timezone to use it for automatic time/date conversions.",
     defaultPermission: true,
     options: [
@@ -42,11 +51,11 @@ export const TimezoneCommand: Command = {
     execute: async (interaction: CommandInteraction) => {
         const subcommand = interaction.options.getSubcommand();
         switch (subcommand) {
-            case "set":
+            case TimezoneCommandOptionsName.set:
                 setTimezone(interaction);
                 break;
 
-            case "delete":
+            case TimezoneCommandOptionsName.delete:
                 deleteTimezone(interaction);
                 break;
         

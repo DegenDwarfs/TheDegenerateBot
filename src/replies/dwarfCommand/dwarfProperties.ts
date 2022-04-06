@@ -2,11 +2,12 @@ import { CommandInteraction, MessageEmbed } from "discord.js";
 import { mintAddress } from "../../utilities/dotenv";
 import { Dwarf } from "../../datamodel/Dwarf";
 import { fetchDwarf } from "../../utilities/dwarfData/fetchDwarf";
+import { DwarfCommandOptionNames } from "../../commands/DwarfCommand";
 
 export async function dwarfProperties(interaction: CommandInteraction) {
     await interaction.deferReply();
     
-    const dwarfNumber = interaction.options.getInteger("dwarfnumber");
+    const dwarfNumber = interaction.options.getInteger(DwarfCommandOptionNames.dwarfNumber);
     if (!dwarfNumber) {
         return interaction.editReply({ content: "Please provide a valid dwarfnumber." });
     }

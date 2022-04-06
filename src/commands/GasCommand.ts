@@ -7,7 +7,7 @@ export const GasCommand: Command = {
     name: "gas",
     description: "Returns the current gas prices",
     defaultPermission: true,
-    permissions: () => { return []; },
+    permissions: async () => { return []; },
     execute: async (interaction: CommandInteraction) => {
         try {
             const gas: Gas = await fetchGas();

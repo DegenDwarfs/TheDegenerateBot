@@ -4,6 +4,7 @@ import { DwarfCommand } from "./commands/DwarfCommand";
 import { TimestampCommand } from "./commands/TimestampCommand";
 import { TimezoneCommand } from "./commands/TimezoneCommand";
 import { GasCommand } from "./commands/GasCommand";
+import { ReactionCommand } from "./commands/ReactionCommand";
 
-export const Commands: Command[] = [HelpCommand, TimestampCommand, TimezoneCommand, GasCommand];
+export const Commands: Command[] = [HelpCommand, TimestampCommand, TimezoneCommand, GasCommand, ReactionCommand];
 export const DegenDwarfCommands: Command[] = Commands.concat([DwarfCommand]);

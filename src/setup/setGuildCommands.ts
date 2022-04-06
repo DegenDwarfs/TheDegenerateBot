@@ -5,8 +5,8 @@ import { Commands, DegenDwarfCommands } from "../Commands";
 
 export async function setGuildCommands(guild: Guild) {
     if (guild.id === degenDwarfDiscordGuildID) {
-        guild.commands.set(DegenDwarfCommands);
-        await setGuildCommandPermissions(guild, DegenDwarfCommands);
+        setGuildCommandPermissions(guild, DegenDwarfCommands);
+        // guild.commands.set(DegenDwarfCommands);
     } else {
         guild.commands.set(Commands);
         await setGuildCommandPermissions(guild, Commands);
@@ -18,11 +18,13 @@ async function setGuildCommandPermissions(guild: Guild, commands: Command[]) {
     for (const commandWithPermissions of commands.filter(command => command.defaultPermission !== true)) {
         const guildCommand = guildCommands.find(command => command.name === commandWithPermissions.name);
         if (guildCommand !== undefined) {
+            if (!guild.client.application) return;
             const guildCommandPermissions = await guild.commands.permissions.fetch({ command: guildCommand.id });
             if (guildCommandPermissions === undefined || guildCommandPermissions.length === 0) {
+                const permissions = await commandWithPermissions.permissions(guild);
                 guild.commands.permissions.set({
                     command: guildCommand.id,
-                    permissions: commandWithPermissions.permissions(guild)
+                    permissions: permissions
                 });
             }
         }

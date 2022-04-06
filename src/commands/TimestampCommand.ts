@@ -24,7 +24,7 @@ export const TimestampCommand: Command = {
             type: Constants.ApplicationCommandOptionTypes.STRING
         }
     ],
-    permissions: () => { return []; },
+    permissions: async () => { return []; },
     execute: async (interaction: CommandInteraction) => {
         timestamp(interaction);
     }

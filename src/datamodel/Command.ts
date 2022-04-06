@@ -6,6 +6,6 @@ import {
 } from "discord.js";
 
 export interface Command extends ChatInputApplicationCommandData {
-    permissions: (guild: Guild) => ApplicationCommandPermissionData[]
+    permissions: (guild: Guild) => Promise<ApplicationCommandPermissionData[]>
     execute: (interaction: CommandInteraction) => void
 }

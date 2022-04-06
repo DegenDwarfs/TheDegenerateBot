@@ -38,7 +38,7 @@ export const TimezoneCommand: Command = {
         setTimezoneSubcommand,
         deleteTimezoneSubcommand
     ],
-    permissions: () => { return []; },
+    permissions: async () => { return []; },
     execute: async (interaction: CommandInteraction) => {
         const subcommand = interaction.options.getSubcommand();
         switch (subcommand) {

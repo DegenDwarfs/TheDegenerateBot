@@ -1,8 +1,8 @@
 import { Client, Constants } from "discord.js";
 import { log } from "../utilities/log";
 import { Event } from "../datamodel/Event";
-import { setGuildCommands } from "../setup/setGuildCommands";
 import { setStatus } from "../setup/setStatus";
+import { setGuildCommands } from "../setup/setGuildCommands";
 
 export const ReadyEvent: Event = {
     name: Constants.Events.CLIENT_READY,
@@ -13,9 +13,9 @@ export const ReadyEvent: Event = {
         }
 
         setStatus();
-
-        await client.guilds.cache.forEach(async (guild) => {
-            await setGuildCommands(guild);
+        
+        client.guilds.cache.forEach((guild) => {
+            setGuildCommands(guild);
         });
 
         log(`${client.user.username} is online.`);

@@ -21,7 +21,7 @@ export const DwarfCommand: Command = {
             ]
         }
     ],
-    permissions: () => { return []; },
+    permissions: async () => { return []; },
     execute: async (interaction: CommandInteraction) => {
         if (interaction.options.getSubcommand() === "properties") {
             dwarfProperties(interaction);

@@ -7,7 +7,7 @@ interface TokenSupplyResponse extends EtherscanResponse {
 }
 
 export async function fetchTokenSupply(): Promise<number> {
-    const url = buildEtherscanURL(Module.stats, Action.tokensupply, mintAddress);
+    const url = buildEtherscanURL(Module.stats, Action.tokensupply, mintAddress, true);
     const response = await fetch(url);
 
     if (response.status !== 200) {

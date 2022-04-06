@@ -1,7 +1,14 @@
-import { ApplicationCommandChoicesData, ApplicationCommandPermissionData, ApplicationCommandSubCommandData, CommandInteraction, Constants, Guild } from "discord.js";
+import { 
+    ApplicationCommandChoicesData, 
+    ApplicationCommandSubCommandData, 
+    CommandInteraction, 
+    Constants, 
+    Guild 
+} from "discord.js";
 import { removeEmojiForKeyword } from "../replies/reactionCommand/removeEmojiForKeyword";
 import { Command } from "../datamodel/Command";
 import { addEmojisForKeyword } from "../replies/reactionCommand/addEmojisForKeyword";
+import { getAdminPermissions } from "../setup/getAdminPermissions";
 
 export enum ReactionCommandOptionNames {
     keyword = "keyword",
@@ -63,31 +70,7 @@ export const ReactionCommand: Command = {
         addReactionSubcommand,
         removeReactionSubCommand
     ],
-    permissions: async (guild: Guild) => { 
-        const permissions: ApplicationCommandPermissionData[] = [
-            {
-                id: guild.roles.everyone.id,
-                type: Constants.ApplicationCommandPermissionTypes.ROLE,
-                permission: false
-            },
-            {
-                id: guild.ownerId,
-                type: Constants.ApplicationCommandPermissionTypes.USER,
-                permission: true
-            }
-        ];
-        const serverRoles = await guild.roles.fetch();
-        serverRoles.forEach(role => {
-            if (role.permissions.has("ADMINISTRATOR")) {
-                permissions.push({
-                    id: role.id,
-                    type: Constants.ApplicationCommandPermissionTypes.ROLE,
-                    permission: true,
-                });
-            }
-        });
-        return permissions;
-     },
+    permissions: async (guild: Guild) => { return await getAdminPermissions(guild); },
     execute: async (interaction: CommandInteraction) => {
         switch (interaction.options.getSubcommand()) {
             case ReactionCommandOptionNames.add:

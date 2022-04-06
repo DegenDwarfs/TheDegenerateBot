@@ -1,5 +1,5 @@
 import { Guild } from "discord.js";
-import { database, reactionsDB } from "../../utilities/kevy";
+import { database, DatabaseKeys, reactionsDB } from "../../utilities/kevy";
 
 export async function tryToFindEmoji(guild: Guild, keyword: string, emojiInput: string): Promise<string> {
     const trimmedEmoji = emojiInput.replace("<:", "").replace("<", "").replace(">", "");
@@ -12,7 +12,7 @@ export async function tryToFindEmoji(guild: Guild, keyword: string, emojiInput: 
             emojis = [emoji.identifier];
         }
         await reactionsDB(guild.id).set(keyword, emojis);
-        let keywords = await database(guild.id).get("keywords") as string[];
+        let keywords = await database(guild.id).get(DatabaseKeys.keywords) as string[];
         if (!keywords) keywords = [];
         if (!keywords.includes(keyword)) {
             keywords.push(keyword);

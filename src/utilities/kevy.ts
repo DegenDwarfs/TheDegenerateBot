@@ -1,5 +1,9 @@
 import Keyv from "keyv";
 
+export enum DatabaseKeys {
+    keywords = "keywords"
+}
+
 export function timezonesDB(guildID: string): Keyv {
     return new Keyv("sqlite://database.sqlite", { namespace: `${guildID}-timezonesDB` });
 }

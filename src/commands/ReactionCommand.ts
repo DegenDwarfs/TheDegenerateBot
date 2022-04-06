@@ -1,17 +1,29 @@
 import { ApplicationCommandChoicesData, ApplicationCommandPermissionData, ApplicationCommandSubCommandData, CommandInteraction, Constants, Guild } from "discord.js";
+import { removeEmojiForKeyword } from "../replies/reactionCommand/removeEmojiForKeyword";
 import { Command } from "../datamodel/Command";
 import { addEmojisForKeyword } from "../replies/reactionCommand/addEmojisForKeyword";
 
+export enum ReactionCommandOptionNames {
+    keyword = "keyword",
+    emoji = "emoji",
+    emoji2 = "emoji2",
+    emoji3 = "emoji3",
+    emoji4 = "emoji4",
+    emoji5 = "emoji5",
+    add = "add",
+    remove = "remove"
+}
+
 const keywordStringOption: ApplicationCommandChoicesData = {
-    name: "keyword",
+    name: ReactionCommandOptionNames.keyword,
     description: "The keyword which triggers the reaction.",
     type: Constants.ApplicationCommandOptionTypes.STRING,
     required: true
 };
 
-function createEmojiOption(index: string, required: boolean): ApplicationCommandChoicesData {
+function createEmojiOption(name: ReactionCommandOptionNames, required: boolean): ApplicationCommandChoicesData {
     const option: ApplicationCommandChoicesData = {
-        name: `emoji${index}`,
+        name: name,
         description: "An emoji, which is triggered by the respective keyword",
         type: Constants.ApplicationCommandOptionTypes.STRING,
         required: required
@@ -20,26 +32,26 @@ function createEmojiOption(index: string, required: boolean): ApplicationCommand
 }
 
 const addReactionSubcommand: ApplicationCommandSubCommandData = {
-    name: "add",
+    name: ReactionCommandOptionNames.add,
     description: "Add (an) emoji(s) to the list of automatic reactions.",
     type: Constants.ApplicationCommandOptionTypes.SUB_COMMAND,
     options: [
         keywordStringOption,
-        createEmojiOption("", true),
-        createEmojiOption("5", false),
-        createEmojiOption("4", false),
-        createEmojiOption("3", false),
-        createEmojiOption("2", false),
+        createEmojiOption(ReactionCommandOptionNames.emoji, true),
+        createEmojiOption(ReactionCommandOptionNames.emoji5, false),
+        createEmojiOption(ReactionCommandOptionNames.emoji4, false),
+        createEmojiOption(ReactionCommandOptionNames.emoji3, false),
+        createEmojiOption(ReactionCommandOptionNames.emoji2, false),
     ]
 };
 
 const removeReactionSubCommand: ApplicationCommandSubCommandData = {
-    name: "remove",
+    name: ReactionCommandOptionNames.remove,
     description: "Remove an emoji from the list of automatic reactions.",
     type: Constants.ApplicationCommandOptionTypes.SUB_COMMAND,
     options: [
         keywordStringOption,
-        createEmojiOption("", true)
+        createEmojiOption(ReactionCommandOptionNames.emoji, true)
     ]
 };
 
@@ -78,11 +90,12 @@ export const ReactionCommand: Command = {
      },
     execute: async (interaction: CommandInteraction) => {
         switch (interaction.options.getSubcommand()) {
-            case "add":
+            case ReactionCommandOptionNames.add:
                 addEmojisForKeyword(interaction);
                 break;
 
-            case "remove":
+            case ReactionCommandOptionNames.remove:
+                removeEmojiForKeyword(interaction);
                 break;
         
             default:

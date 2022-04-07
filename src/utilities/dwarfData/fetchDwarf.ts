@@ -22,7 +22,7 @@ export async function fetchDwarf(number: number): Promise<Dwarf> {
         return {
             name: result.name,
             imageUrl: result.image,
-            attributes: result.attributes.map((attribute: ServerTrait) => ({ name: attribute.trait_type, value: attribute.value }))
+            attributes: result.attributes.map((attribute: ServerTrait) => ({ name: attribute.trait_type, value: attribute.value, rarity: -1 }))
         };
     }
     throw new Error("Unable to parse dwarf to json.");

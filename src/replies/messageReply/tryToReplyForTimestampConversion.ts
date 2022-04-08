@@ -1,5 +1,5 @@
 import { Constants, Message, MessageActionRow, MessageButton } from "discord.js";
-import { Button } from "../../datamodel/Button";
+import { TranslationButton } from "../../datamodel/Buttons";
 import { dateRegEx, timeRegEx } from "../../utilities/dateHandling";
 import { timezonesDB } from "../../utilities/kevy";
 
@@ -10,16 +10,16 @@ export async function tryToReplyForTimestampConversion(message: Message) {
             const row = new MessageActionRow()
                 .addComponents(
                     new MessageButton()
-                        .setCustomId(Button.noThanks)
-                        .setLabel(Button.noThanks)
+                        .setCustomId(TranslationButton.noThanks)
+                        .setLabel(TranslationButton.noThanks)
                         .setStyle(Constants.MessageButtonStyles.PRIMARY),
                     new MessageButton()
-                        .setCustomId(Button.yesButKeepOriginalMessage)
-                        .setLabel(Button.yesButKeepOriginalMessage)
+                        .setCustomId(TranslationButton.yesButKeepOriginalMessage)
+                        .setLabel(TranslationButton.yesButKeepOriginalMessage)
                         .setStyle(Constants.MessageButtonStyles.SECONDARY),
                     new MessageButton()
-                        .setCustomId(Button.yesAndDeleteOriginalMessage)
-                        .setLabel(Button.yesAndDeleteOriginalMessage)
+                        .setCustomId(TranslationButton.yesAndDeleteOriginalMessage)
+                        .setLabel(TranslationButton.yesAndDeleteOriginalMessage)
                         .setStyle(Constants.MessageButtonStyles.DANGER),
                 );
             message.reply({ content: "Should I convert the times and dates into timestamps for you?", components: [row] });

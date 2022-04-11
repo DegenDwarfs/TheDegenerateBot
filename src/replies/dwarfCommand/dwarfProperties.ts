@@ -2,17 +2,15 @@ import { CommandInteraction, MessageEmbed } from "discord.js";
 import { mintAddress } from "../../utilities/dotenv";
 import { Dwarf } from "../../datamodel/Dwarf";
 import { fetchDwarf } from "../../utilities/dwarfData/fetchDwarf";
-import { DwarfCommandOptionNames } from "../../commands/DwarfCommand";
 import { getPercentageForTrait } from "../../datamodel/Collection";
 import { collection } from "../../setup/setCollection";
 
-export async function dwarfProperties(interaction: CommandInteraction) {
-    await interaction.deferReply();
-    
-    const dwarfNumber = interaction.options.getInteger(DwarfCommandOptionNames.dwarfNumber);
-    if (!dwarfNumber) {
-        return interaction.editReply({ content: "Please provide a valid dwarfnumber." });
+export async function dwarfProperties(interaction: CommandInteraction, dwarfNumber: number) {
+    if (dwarfNumber < 1 || dwarfNumber > collection.totalSuppy) {
+        return await interaction.reply({ content: "No Dwarf under this number", ephemeral: true });
     }
+    await interaction.deferReply();
+
     try {
         const dwarf: Dwarf = await fetchDwarf(dwarfNumber);
         let rarityScore = 0;

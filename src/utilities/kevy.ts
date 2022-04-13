@@ -5,13 +5,13 @@ export enum DatabaseKeys {
 }
 
 export function timezonesDB(guildID: string): Keyv {
-    return new Keyv("sqlite://database.sqlite", { namespace: `${guildID}-timezonesDB` });
+    return new Keyv("sqlite://database/database.sqlite", { namespace: `${guildID}-timezonesDB` });
 }
 
 export function reactionsDB(guildID: string): Keyv {
-    return new Keyv("sqlite://database.sqlite", { namespace: `${guildID}-reactionsDB` });
+    return new Keyv("sqlite://database/database.sqlite", { namespace: `${guildID}-reactionsDB` });
 }
 
 export function database(guildID: string): Keyv {
-    return new Keyv("sqlite://database.sqlite", { namespace: `${guildID}-database` });
+    return new Keyv("sqlite://database/database.sqlite", { namespace: `${guildID}-database` });
 }

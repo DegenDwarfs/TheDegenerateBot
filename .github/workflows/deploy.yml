@@ -1,0 +1,37 @@
+name: Deploy
+on:
+  push:
+    branches:
+      - main
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v2
+      - name: Docker Login to GitHub Container Registry
+        run: echo ${{ secrets.READ_WRITE_CR_PAT }} | docker login ghcr.io -u 54657566656c --password-stdin
+      - name: Pull image to use as a cache
+        run: docker pull ghcr.io/54657566656c/thedegenerate:latest || exit 0
+      - name: Build Docker image
+        run: docker build . --cache-from ghcr.io/54657566656c/thedegenerate:latest --tag ghcr.io/54657566656c/thedegenerate:latest
+      - name: Push the image to GitHub Container Registry
+        run: docker push ghcr.io/54657566656c/thedegenerate:latest
+      - name: VPS - pull image and run app containters
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.VPS_IP }}
+          username: ${{ secrets.VPS_USER }}
+          password: ${{ secrets.VPS_PASSWORD }}
+          script: |
+            echo ${{ secrets.READ_ONLY_CR_PAT }} | docker login ghcr.io -u 54657566656c --password-stdin
+            docker stop ${{ secrets.CONTAINER_NAME }} || true && \
+            docker rm ${{ secrets.CONTAINER_NAME }} || true && \
+            docker run \
+            -e BOT_TOKEN_ID=${{ secrets.BOT_TOKEN_ID }} \
+            -e ETHERSCAN_API_KEY=${{ secrets.ETHERSCAN_API_KEY }} \
+            -e DEGEN_DWARF_DISCORD_GUILD_ID=${{ secrets.DEGEN_DWARF_DISCORD_GUILD_ID }} \
+            -e DM_LOG_USER_ID=${{ secrets.DM_LOG_USER_ID }} \
+            --name ${{ secrets.CONTAINER_NAME }} \
+            --mount type=bind,source=/bot/database,target=/database \
+            -d --pull=always ghcr.io/54657566656c/thedegenerate:latest

@@ -17,7 +17,7 @@ export async function timestamp(interaction: CommandInteraction) {
         date = iDate;
     } else {
         const today = new Date();
-        date = `${today.getDate()}.${today.getMonth()}.${today.getFullYear()}`;
+        date = `${today.getDate()}.${today.getMonth() + 1}.${today.getFullYear()}`;
     }
 
     let timezone: string;

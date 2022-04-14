@@ -5,7 +5,7 @@ RUN mkdir -p /usr/src/bot
 WORKDIR /usr/src/bot
 
 # Create database dir
-RUN mkdir /database
+RUN mkdir /usr/src/bot/database
 
 COPY package*.json /usr/src/bot/
 RUN npm ci

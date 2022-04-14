@@ -33,5 +33,5 @@ jobs:
             -e DEGEN_DWARF_DISCORD_GUILD_ID=${{ secrets.DEGEN_DWARF_DISCORD_GUILD_ID }} \
             -e DM_LOG_USER_ID=${{ secrets.DM_LOG_USER_ID }} \
             --name ${{ secrets.CONTAINER_NAME }} \
-            --mount type=bind,source=/bot/database,target=/database \
+            --mount type=bind,source=/bot/database,target=/usr/src/bot/database \
             -d --pull=always ghcr.io/54657566656c/thedegenerate:latest

@@ -17,37 +17,67 @@ export function checkForHelpInteraction(interaction: ButtonInteraction) {
     const isInDwarfGuild = interaction.guildId === degenDwarfDiscordGuildID;
     switch (interaction.customId) {
         case HelpButton.home:
-            interaction.update({ embeds: MainPage.embed, components: MainPage.buttonRows(isAdmin, isInDwarfGuild) });
+            interaction.update({ 
+                embeds: MainPage.embed(isAdmin, isInDwarfGuild), 
+                components: MainPage.buttonRows(isAdmin, isInDwarfGuild) 
+            });
             break;
         case HelpButton.commands:
-            interaction.update({ embeds: CommandsPage.embed, components: CommandsPage.buttonRows(isAdmin, isInDwarfGuild) });
+            interaction.update({ 
+                embeds: CommandsPage.embed(isAdmin, isInDwarfGuild), 
+                components: CommandsPage.buttonRows(isAdmin, isInDwarfGuild) 
+            });
             break;
         case HelpButton.features:
-            interaction.update({ embeds: FeaturesPage.embed, components: FeaturesPage.buttonRows(isAdmin, isInDwarfGuild) });
+            interaction.update({ 
+                embeds: FeaturesPage.embed(isAdmin, isInDwarfGuild), 
+                components: FeaturesPage.buttonRows(isAdmin, isInDwarfGuild) 
+            });
             break;
         case HelpButton.done:
             interaction.update({ components: [] });
             break;
         case HelpButton.timezone:
-            interaction.update({ embeds: TimezonePage.embed, components: TimezonePage.buttonRows(isAdmin, isInDwarfGuild) });
+            interaction.update({ 
+                embeds: TimezonePage.embed(isAdmin, isInDwarfGuild), 
+                components: TimezonePage.buttonRows(isAdmin, isInDwarfGuild) 
+            });
             break;
         case HelpButton.timestamp:
-            interaction.update({ embeds: TimestampPage.embed, components: TimestampPage.buttonRows(isAdmin, isInDwarfGuild) });
+            interaction.update({ 
+                embeds: TimestampPage.embed(isAdmin, isInDwarfGuild), 
+                components: TimestampPage.buttonRows(isAdmin, isInDwarfGuild) 
+            });
             break;
         case HelpButton.gas:
-            interaction.update({ embeds: GasPage.embed, components: GasPage.buttonRows(isAdmin, isInDwarfGuild) });
+            interaction.update({ 
+                embeds: GasPage.embed(isAdmin, isInDwarfGuild), 
+                components: GasPage.buttonRows(isAdmin, isInDwarfGuild) 
+            });
             break;
         case HelpButton.dwarf:
-            interaction.update({ embeds: DwarfPage.embed, components: DwarfPage.buttonRows(isAdmin, isInDwarfGuild) });
+            interaction.update({ 
+                embeds: DwarfPage.embed(isAdmin, isInDwarfGuild), 
+                components: DwarfPage.buttonRows(isAdmin, isInDwarfGuild) 
+            });
             break;
         case HelpButton.balance:
-            interaction.update({ embeds: BalancePage.embed, components: BalancePage.buttonRows(isAdmin, isInDwarfGuild) });
+            interaction.update({ 
+                embeds: BalancePage.embed(isAdmin, isInDwarfGuild), 
+                components: BalancePage.buttonRows(isAdmin, isInDwarfGuild) 
+            });
             break;
         case HelpButton.reaction:
-            interaction.update({ embeds: ReactionPage.embed, components: ReactionPage.buttonRows(isAdmin, isInDwarfGuild) });
+            interaction.update({ 
+                embeds: ReactionPage.embed(isAdmin, isInDwarfGuild), 
+                components: ReactionPage.buttonRows(isAdmin, isInDwarfGuild) 
+            });
             break;
         case HelpButton.timestampConversion:
-            interaction.update({ embeds: TimestampConversionPage.embed, components: TimestampConversionPage.buttonRows(isAdmin, isInDwarfGuild) });
+            interaction.update({ 
+                embeds: TimestampConversionPage.embed(isAdmin, isInDwarfGuild), 
+                components: TimestampConversionPage.buttonRows(isAdmin, isInDwarfGuild) 
+            });
             break;
         default:
             break;

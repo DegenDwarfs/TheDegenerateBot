@@ -1,24 +1,30 @@
 import { MessageActionRow, MessageEmbed } from "discord.js";
-import { HelpButton } from "../../../datamodel/Buttons";
 import { HelpPage } from "../../../datamodel/HelpPage";
-import { doneButton, homeButton, previousButton, timestampConversion } from "./HelpPageButtons";
+import { doneButton, homeButton, timestampConversionButton } from "./HelpPageButtons";
+
+const description = `
+**Timestamp Conversion**
+Will automatically convert times and dates within your messages into the corresponding discord timestamps.
+Don't worry about timezones any more, just write everything down in your own timezone and let the bot convert it for you.
+`;
 
 export const FeaturesPage: HelpPage = {
-    embed: [
-        new MessageEmbed()
-        .setColor("#000")
-        .setTitle("Features")
-        .setDescription("TODO DESCRIPTION")
-    ],
-    buttonRows: (isAdmin: boolean, isInDwarfGuild: boolean) => {
+    embed: () => {
+        return [
+            new MessageEmbed()
+            .setColor("#000")
+            .setTitle("Features")
+            .setDescription(description)
+        ];
+    },
+    buttonRows: () => {
         return [
             new MessageActionRow()
             .addComponents(
-                timestampConversion()
+                timestampConversionButton()
             ),
             new MessageActionRow()
             .addComponents(
-                previousButton(HelpButton.commands),
                 homeButton(),
                 doneButton()
             )

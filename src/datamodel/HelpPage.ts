@@ -1,6 +1,6 @@
 import { MessageActionRow, MessageEmbed } from "discord.js";
 
 export interface HelpPage {
-    embed: MessageEmbed[],
+    embed:  (isAdmin: boolean, isInDwarfGuild: boolean) => MessageEmbed[],
     buttonRows: (isAdmin: boolean, isInDwarfGuild: boolean) => MessageActionRow[]
 }

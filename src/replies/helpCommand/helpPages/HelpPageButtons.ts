@@ -98,7 +98,7 @@ export function reactionButton(id: HelpButton = HelpButton.reaction): MessageBut
     .setStyle(Constants.MessageButtonStyles.SECONDARY)
     .setEmoji("❗");
 }
-export function timestampConversion(id: HelpButton = HelpButton.timestampConversion): MessageButton {
+export function timestampConversionButton(id: HelpButton = HelpButton.timestampConversion): MessageButton {
     return new MessageButton()
     .setCustomId(id)
     .setLabel(HelpButton.timestampConversion)

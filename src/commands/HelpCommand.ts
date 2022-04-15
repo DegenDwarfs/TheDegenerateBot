@@ -12,7 +12,7 @@ export const HelpCommand: Command = {
         const isAdmin = (interaction.member as GuildMember).permissions.has("ADMINISTRATOR") as boolean;
         const isInDwarfGuild = interaction.guildId === degenDwarfDiscordGuildID;
         return interaction.reply({ 
-            embeds: MainPage.embed, 
+            embeds: MainPage.embed(isAdmin, isInDwarfGuild), 
             components: MainPage.buttonRows(isAdmin, isInDwarfGuild), 
             ephemeral: isAdmin 
         });

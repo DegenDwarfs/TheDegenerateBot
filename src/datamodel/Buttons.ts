@@ -6,7 +6,7 @@ export enum TranslationButton {
 
 export enum HelpButton {
     home = "Home",
-    back = "Back",
+    back = "Up",
     done = "Done",
     previous = "Previous",
     next = "Next",

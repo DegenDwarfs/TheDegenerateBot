@@ -1,7 +1,7 @@
 import { Constants } from "discord.js";
 import { Gas } from "../datamodel/Gas";
 import { client } from "../utilities/client";
-import { fetchGas } from "../utilities/etherscan/fetchGas";
+import { fetchGas } from "../utilities/fetchGas";
 import { fetchTokenSupply } from "../utilities/etherscan/fetchTokenSupply";
 import { log } from "../utilities/log";
 import { Stats } from "../datamodel/Stats";
@@ -10,9 +10,14 @@ import { fetchStats } from "../utilities/opensea/fetchStats";
 let currentStatus = 0;
 let tokenSupply = 0;
 let gas: Gas = {
-    slow: "0",
-    normal: "0",
-    fast: "0"
+    fastest: 0,
+    fast: 0,
+    average: 0,
+    safeLow: 0,
+    fastestWait: 0,
+    fastWait: 0,
+    avgWait: 0,
+    safeLowWait: 0,
 };
 let stats: Stats = {
     floorPrice: 0
@@ -31,7 +36,7 @@ export function setStatus() {
 			setNewStatus("/help");
 			break;
 		case 1:
-            setNewStatus(`⚡${gas.fast} | ⚖️${gas.normal} | 🐢${gas.slow} `);
+            setNewStatus(`⛽ ${(gas.average / 10).toFixed(0)} gwei | ⏲️ ${gas.avgWait.toFixed(1)} min`);
 			break;
 		case 2:
 			setNewStatus(`👑 ${tokenSupply} Dwarfs`);

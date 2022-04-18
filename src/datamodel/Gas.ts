@@ -1,5 +1,10 @@
 export interface Gas {
-    slow: string
-    normal: string
-    fast: string
+    fastest: number
+    fast: number
+    average: number
+    safeLow: number
+    fastestWait: number
+    fastWait: number
+    avgWait: number
+    safeLowWait: number
 }

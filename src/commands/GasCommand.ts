@@ -3,6 +3,12 @@ import { Command } from "../datamodel/Command";
 import { Gas } from "../datamodel/Gas";
 import { fetchGas } from "../utilities/fetchGas";
 
+const description = `
+The number behind ⏲️ represents the time
+during which a transaction should be done.
+Please note that there are no guarantees.
+`;
+
 export const GasCommand: Command = {
     name: "gas",
     description: "Returns the current gas prices",
@@ -14,6 +20,9 @@ export const GasCommand: Command = {
             if (gas) {
                 const embed = new MessageEmbed()
                     .setColor("RANDOM")
+                    .setTitle("EthGasStation - Current Gas Prices")
+                    .setURL("https://ethgasstation.info/")
+                    .setDescription(description)
                     .addField("Fastest", `⛽ ${(gas.fastest / 10).toFixed(0)} gwei | ⏲️ ${gas.fastestWait.toFixed(1)} min`)
                     .addField("Fast", `⛽ ${(gas.fast / 10).toFixed(0)} gwei | ⏲️ ${gas.fastWait.toFixed(1)} min`)
                     .addField("Average", `⛽ ${(gas.average / 10).toFixed(0)} gwei | ⏲️ ${gas.avgWait.toFixed(1)} min`)

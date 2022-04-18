@@ -18,5 +18,8 @@ export enum HelpButton {
     dwarf = "Dwarf",
     balance = "Balance",
     reaction  = "Reaction",
-    timestampConversion = "Timestamp Conversion"
+    timestampConversion = "Timestamp Conversion",
+    secretHome = "Secret Home",
+    secretCommands = "Secret Commands",
+    secretFeatures = "Secret Features",
 }

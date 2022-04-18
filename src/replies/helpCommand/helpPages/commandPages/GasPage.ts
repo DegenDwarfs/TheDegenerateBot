@@ -1,7 +1,7 @@
 import { MessageActionRow, MessageEmbed } from "discord.js";
 import { HelpButton } from "../../../../datamodel/Buttons";
 import { HelpPage } from "../../../../datamodel/HelpPage";
-import { backButton, doneButton, homeButton } from "../HelpPageButtons";
+import { backButton, doneButton, homeButton } from "../../../../datamodel/HelpPageButtons";
 
 export const GasPage: HelpPage = {
     embed: () => {

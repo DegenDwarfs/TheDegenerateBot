@@ -1,7 +1,7 @@
 import { MessageActionRow, MessageEmbed } from "discord.js";
 import { HelpButton } from "../../../../datamodel/Buttons";
 import { HelpPage } from "../../../../datamodel/HelpPage";
-import { backButton, doneButton, homeButton } from "../HelpPageButtons";
+import { backButton, doneButton, homeButton } from "../../../../datamodel/HelpPageButtons";
 
 const randomDescription = `
 This command will display the image and the traits with its statistics of a random dwarf.

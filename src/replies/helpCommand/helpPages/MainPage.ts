@@ -1,6 +1,6 @@
 import { MessageActionRow, MessageEmbed } from "discord.js";
 import { HelpPage } from "../../../datamodel/HelpPage";
-import { commandsButton, doneButton, featuresButton } from "./HelpPageButtons";
+import { commandsButton, doneButton, featuresButton } from "../../../datamodel/HelpPageButtons";
 
 const description = `
 **Structure**

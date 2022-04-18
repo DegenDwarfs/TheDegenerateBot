@@ -1,17 +1,13 @@
 import { MessageActionRow, MessageEmbed } from "discord.js";
-import { HelpButton } from "../../../datamodel/Buttons";
 import { HelpPage } from "../../../datamodel/HelpPage";
 import { 
-    balanceButton, 
     doneButton, 
     dwarfButton, 
     gasButton, 
     homeButton, 
-    nextButton, 
-    reactionButton, 
     timestampButton, 
     timezoneButton 
-} from "./HelpPageButtons";
+} from "../../../datamodel/HelpPageButtons";
 
 const normaldescription = `
 **Timezone**
@@ -31,18 +27,6 @@ These Commands are Dwarf-Guild only, identifiable via the <:ddshield:93933614069
 Use this command to utilize the Degen Dwarf ecosystem.
 `;
 
-const adminDescription = `
-These Commands are Admin-only, identifable via the ❗ emoji.
-
-**Reaction**
-Use this command to configure keywords the bot should react to with emojis.
-`;
-
-const dwarfAdminDescription = `
-**Balance**
-Use this command to fetch Degen Dwarf related balances.
-`;
-
 export const CommandsPage: HelpPage = {
     embed: (isAdmin: boolean, isInDwarfGuild: boolean) => {
         const embeds: MessageEmbed[] = [
@@ -57,14 +41,6 @@ export const CommandsPage: HelpPage = {
                 .setColor("#0000AA")
                 .setTitle("Dwarf Commands")
                 .setDescription(dwarfDescrption)
-            );
-        }
-        if (isAdmin) {
-            embeds.push(
-                new MessageEmbed()
-                .setColor("#AA0000")
-                .setTitle("Admin Commands")
-                .setDescription(isInDwarfGuild ? adminDescription + dwarfAdminDescription : adminDescription)
             );
         }
         return embeds;
@@ -83,23 +59,6 @@ export const CommandsPage: HelpPage = {
                 new MessageActionRow()
                 .addComponents(
                     dwarfButton()
-                )
-            );
-        }
-        if (isAdmin && isInDwarfGuild) {
-            buttonRows.push(
-                new MessageActionRow()
-                .addComponents(
-                    balanceButton(),
-                    reactionButton()
-                )
-            );
-        } else if (isAdmin) {
-            buttonRows.push(
-                new MessageActionRow()
-                .addComponents(
-                    balanceButton(),
-                    reactionButton()
                 )
             );
         }

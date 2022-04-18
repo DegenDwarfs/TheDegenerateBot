@@ -1,6 +1,6 @@
 import { MessageActionRow, MessageEmbed } from "discord.js";
 import { HelpPage } from "../../../datamodel/HelpPage";
-import { doneButton, homeButton, timestampConversionButton } from "./HelpPageButtons";
+import { doneButton, homeButton, timestampConversionButton } from "../../../datamodel/HelpPageButtons";
 
 const description = `
 **Timestamp Conversion**

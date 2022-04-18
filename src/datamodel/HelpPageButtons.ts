@@ -1,9 +1,9 @@
 import { Constants, MessageButton } from "discord.js";
-import { HelpButton } from "../../../datamodel/Buttons";
+import { HelpButton } from "./Buttons";
 
-export function homeButton(): MessageButton {
+export function homeButton(id: HelpButton = HelpButton.home): MessageButton {
     return new MessageButton()
-    .setCustomId(HelpButton.home)
+    .setCustomId(id)
     .setLabel(HelpButton.home)
     .setStyle(Constants.MessageButtonStyles.PRIMARY)
     .setEmoji("🔄");

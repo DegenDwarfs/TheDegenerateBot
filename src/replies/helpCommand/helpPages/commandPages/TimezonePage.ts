@@ -1,7 +1,7 @@
 import { MessageActionRow, MessageEmbed } from "discord.js";
 import { HelpButton } from "../../../../datamodel/Buttons";
 import { HelpPage } from "../../../../datamodel/HelpPage";
-import { backButton, doneButton, homeButton, timestampButton, timestampConversionButton } from "../HelpPageButtons";
+import { backButton, doneButton, homeButton, timestampButton, timestampConversionButton } from "../../../../datamodel/HelpPageButtons";
 
 const setTimezoneDescription = `
 Use this command to set a timezone for yourself to enable the bots time/date autoconversion feature.

@@ -3,14 +3,17 @@ import { degenDwarfDiscordGuildID } from "../../utilities/dotenv";
 import { HelpButton } from "../../datamodel/Buttons";
 import { FeaturesPage } from "./helpPages/FeaturesPage";
 import { CommandsPage } from "./helpPages/CommandsPage";
-import { BalancePage } from "./helpPages/commandPages/BalancePage";
+import { BalancePage } from "../secretHelpCommand/commandPages/BalancePage";
 import { MainPage } from "./helpPages/MainPage";
 import { TimezonePage } from "./helpPages/commandPages/TimezonePage";
 import { TimestampPage } from "./helpPages/commandPages/TimestampPage";
 import { GasPage } from "./helpPages/commandPages/GasPage";
 import { DwarfPage } from "./helpPages/commandPages/DwarfPage";
-import { ReactionPage } from "./helpPages/commandPages/ReactionPage";
 import { TimestampConversionPage } from "./helpPages/featurePages/TimestampConversionPage";
+import { SecretMainPage } from "../secretHelpCommand/SecretMainPage";
+import { SecretFeaturesPage } from "../secretHelpCommand/SecretFeaturesPage";
+import { SecretCommandsPage } from "../secretHelpCommand/SecretCommandsPage";
+import { ReactionPage } from "../secretHelpCommand/commandPages/ReactionPage";
 
 export function checkForHelpInteraction(interaction: ButtonInteraction) {
     const isAdmin = (interaction.member as GuildMember).permissions.has("ADMINISTRATOR") as boolean;
@@ -77,6 +80,24 @@ export function checkForHelpInteraction(interaction: ButtonInteraction) {
             interaction.update({ 
                 embeds: TimestampConversionPage.embed(isAdmin, isInDwarfGuild), 
                 components: TimestampConversionPage.buttonRows(isAdmin, isInDwarfGuild) 
+            });
+            break;
+        case HelpButton.secretHome:
+            interaction.update({
+                embeds: SecretMainPage.embed(isAdmin, isInDwarfGuild),
+                components: SecretMainPage.buttonRows(isAdmin, isInDwarfGuild)
+            });
+            break;
+        case HelpButton.secretCommands:
+            interaction.update({
+                embeds: SecretCommandsPage.embed(isAdmin, isInDwarfGuild),
+                components: SecretCommandsPage.buttonRows(isAdmin, isInDwarfGuild)
+            });
+            break;
+        case HelpButton.secretFeatures:
+            interaction.update({
+                embeds: SecretFeaturesPage.embed(isAdmin, isInDwarfGuild),
+                components: SecretFeaturesPage.buttonRows(isAdmin, isInDwarfGuild)
             });
             break;
         default:

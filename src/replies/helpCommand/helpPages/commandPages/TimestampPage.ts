@@ -1,7 +1,7 @@
 import { MessageActionRow, MessageEmbed } from "discord.js";
 import { HelpButton } from "../../../../datamodel/Buttons";
 import { HelpPage } from "../../../../datamodel/HelpPage";
-import { backButton, doneButton, homeButton, timezoneButton } from "../HelpPageButtons";
+import { backButton, doneButton, homeButton, timezoneButton } from "../../../../datamodel/HelpPageButtons";
 
 const description = `
 Use this command to generate a discord timestamp out of the inputs.

@@ -1,7 +1,7 @@
 import { MessageActionRow, MessageEmbed } from "discord.js";
 import { HelpButton } from "../../../../datamodel/Buttons";
 import { HelpPage } from "../../../../datamodel/HelpPage";
-import { backButton, doneButton, homeButton, timezoneButton } from "../HelpPageButtons";
+import { backButton, doneButton, homeButton, timezoneButton } from "../../../../datamodel/HelpPageButtons";
 
 const description = `
 If you used the timezone command to set your timezone, the bot will scan your messages and look out for times/dates to automatically convert.

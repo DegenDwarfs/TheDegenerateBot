@@ -1,7 +1,7 @@
 import { MessageActionRow, MessageEmbed } from "discord.js";
-import { HelpButton } from "../../../../datamodel/Buttons";
-import { HelpPage } from "../../../../datamodel/HelpPage";
-import { backButton, doneButton, homeButton } from "../HelpPageButtons";
+import { HelpButton } from "../../../datamodel/Buttons";
+import { HelpPage } from "../../../datamodel/HelpPage";
+import { backButton, doneButton, homeButton } from "../../../datamodel/HelpPageButtons";
 
 const addReactionDescription = `
 Use this command to configure a keyword the bot should react upon with one or more given emojis.
@@ -40,8 +40,8 @@ export const ReactionPage: HelpPage = {
         return [
             new MessageActionRow()
             .addComponents(
-                backButton(HelpButton.commands),
-                homeButton(),
+                backButton(HelpButton.secretCommands),
+                homeButton(HelpButton.secretHome),
                 doneButton()
             )
         ];

@@ -13,8 +13,7 @@ export const HelpCommand: Command = {
         const isInDwarfGuild = interaction.guildId === degenDwarfDiscordGuildID;
         return interaction.reply({ 
             embeds: MainPage.embed(isAdmin, isInDwarfGuild), 
-            components: MainPage.buttonRows(isAdmin, isInDwarfGuild), 
-            ephemeral: isAdmin 
+            components: MainPage.buttonRows(isAdmin, isInDwarfGuild)
         });
     }
 };

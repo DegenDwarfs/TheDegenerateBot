@@ -21,6 +21,13 @@ The timezone you want the bot to use for the automatic conversion.
 Examples are \`America/Los_Angeles\` or \`Europe/Berlin\`.
 `;
 
+const timezoneList = `
+If you are not sure, which timezone to pick, you can list all available timezones.
+This list is split into America, Europe, Asia and Others.
+Timezones appart from this list may exist, but are not supported.
+Included in each list is also a link to a wikipedia entry where the timezones are mapped to countries.
+`;
+
 export const TimezonePage: HelpPage = {
     embed: () => {
         return [
@@ -34,7 +41,15 @@ export const TimezonePage: HelpPage = {
             .setColor("#000")
             .setTitle("Delete a timezone")
             .setDescription(deleteTimezoneDescription)
-            .addField("Syntax", "/timezone delete")
+            .addField("Syntax", "/timezone delete"),
+            new MessageEmbed()
+            .setColor("#000")
+            .setTitle("Display a timezone list")
+            .setDescription(timezoneList)
+            .addField("Syntax", "/timezone list america")
+            .addField("Syntax", "/timezone list europe")
+            .addField("Syntax", "/timezone list asia")
+            .addField("Syntax", "/timezone list other")
         ];
     },
     buttonRows: () => {

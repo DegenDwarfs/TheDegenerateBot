@@ -1,17 +1,31 @@
 import { 
     ApplicationCommandChoicesData,
     ApplicationCommandSubCommandData, 
+    ApplicationCommandSubGroupData, 
     CommandInteraction, 
     Constants
 } from "discord.js";
 import { Command } from "src/datamodel/Command";
+import { 
+    listAmericanTimezones,
+    listEuropeanTimezones,
+    listAsianTimezones,
+    listOtherTimezones
+} from "../replies/timezoneCommand/listTimezones";
 import { deleteTimezone } from "../replies/timezoneCommand/deleteTimezone";
 import { setTimezone } from "../replies/timezoneCommand/setTimezone";
 
 export enum TimezoneCommandOptionsName {
+    // Subcommandgroups
+    list = "list",
+
     //Subcommands
     set = "set",
     delete = "delete",
+    america = "america",
+    europe = "europe",
+    asia = "asia",
+    other = "other",
 
     // Parameters
     timezone = "timezone"
@@ -39,13 +53,42 @@ const deleteTimezoneSubcommand: ApplicationCommandSubCommandData = {
     type: Constants.ApplicationCommandOptionTypes.SUB_COMMAND
 };
 
+const listTimezonesSubcommandGroup: ApplicationCommandSubGroupData = {
+    name: TimezoneCommandOptionsName.list,
+    description: "List all available timezones",
+    type: Constants.ApplicationCommandOptionTypes.SUB_COMMAND_GROUP,
+    options: [
+        {
+            name: TimezoneCommandOptionsName.america,
+            description: "List all american timezones.",
+            type: Constants.ApplicationCommandOptionTypes.SUB_COMMAND
+        },
+        {
+            name: TimezoneCommandOptionsName.europe,
+            description: "List all european timezones.",
+            type: Constants.ApplicationCommandOptionTypes.SUB_COMMAND
+        },
+        {
+            name: TimezoneCommandOptionsName.asia,
+            description: "List all asian timezones.",
+            type: Constants.ApplicationCommandOptionTypes.SUB_COMMAND
+        },
+        {
+            name: TimezoneCommandOptionsName.other,
+            description: "List all other timezones.",
+            type: Constants.ApplicationCommandOptionTypes.SUB_COMMAND
+        }
+    ]
+};
+
 export const TimezoneCommand: Command = {
     name: TimezoneCommandOptionsName.timezone,
     description: "Set/Delete your local timezone to use it for automatic time/date conversions.",
     defaultPermission: true,
     options: [
         setTimezoneSubcommand,
-        deleteTimezoneSubcommand
+        deleteTimezoneSubcommand,
+        listTimezonesSubcommandGroup
     ],
     permissions: async () => { return []; },
     execute: async (interaction: CommandInteraction) => {
@@ -57,6 +100,22 @@ export const TimezoneCommand: Command = {
 
             case TimezoneCommandOptionsName.delete:
                 deleteTimezone(interaction);
+                break;
+
+            case TimezoneCommandOptionsName.america:
+                listAmericanTimezones(interaction);
+                break;
+
+            case TimezoneCommandOptionsName.europe:
+                listEuropeanTimezones(interaction);
+                break;
+
+            case TimezoneCommandOptionsName.asia:
+                listAsianTimezones(interaction);
+                break;
+
+            case TimezoneCommandOptionsName.other:
+                listOtherTimezones(interaction);
                 break;
         
             default:

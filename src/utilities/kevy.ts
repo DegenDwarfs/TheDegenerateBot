@@ -1,7 +1,13 @@
 import Keyv from "keyv";
 
 export enum DatabaseKeys {
-    keywords = "keywords"
+    keywords = "keywords",
+    contractAddress = "contractAddress",
+    topicId = "topicId",
+    blockNumber = "blockNumber",
+    leaderboardIsConfigured = "leaderboardIsConfigured",
+    leaderboardIsNotReady = "leaderboardIsNotReady",
+    leaderboard = "leaderboard",
 }
 
 export function timezonesDB(guildID: string): Keyv {

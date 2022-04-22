@@ -4,6 +4,7 @@ import { Event } from "../datamodel/Event";
 import { setStatus } from "../setup/setStatus";
 import { setGuildCommands } from "../setup/setGuildCommands";
 import { setCollection } from "../setup/setCollection";
+import { fetchLeaderboardData } from "../replies/setupCommand/fetchLeaderboardData";
 
 export const ReadyEvent: Event = {
     name: Constants.Events.CLIENT_READY,
@@ -21,6 +22,7 @@ export const ReadyEvent: Event = {
         
         client.guilds.cache.forEach((guild) => {
             setGuildCommands(guild);
+            fetchLeaderboardData(guild.id);
         });
 
         log(`${client.user.username} is online.`);

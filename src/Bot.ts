@@ -15,16 +15,10 @@ for (const event of Events) {
 
 process.on("uncaughtException", error => {
     log(`Uncaught Exception: ${error}`);
-    setInterval(() => {
-		process.exit(1);
-	}, 5 * 1000);
 });
 
 process.on("unhandledRejection", error => {
     log(`Unhandled Rejection: ${error}`);
-    setInterval(() => {
-		process.exit(1);
-	}, 5 * 1000);
 });
 
 client.login(botTokenID);

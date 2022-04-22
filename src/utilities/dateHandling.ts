@@ -29,6 +29,9 @@ function guessClosestTimezones(invalidTimezone: string) {
 			returnString = returnString + `- ${element.name}\n`;
 		}
 	});
+	if (lowest >= 10) {
+		return "Are you sure you provided a timezone? Use`/timezone list` to get some idea what input is acceptable.";
+	}
 	return returnString;
 }
 

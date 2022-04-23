@@ -3,7 +3,6 @@ import Keyv from "keyv";
 export enum DatabaseKeys {
     keywords = "keywords",
     contractAddress = "contractAddress",
-    topicId = "topicId",
     blockNumber = "blockNumber",
     leaderboardIsConfigured = "leaderboardIsConfigured",
     leaderboardIsNotReady = "leaderboardIsNotReady",
@@ -20,4 +19,8 @@ export function reactionsDB(guildID: string): Keyv {
 
 export function database(guildID: string): Keyv {
     return new Keyv("sqlite://database/database.sqlite", { namespace: `${guildID}-database` });
+}
+
+export function contractDB(contractAddress: string): Keyv {
+    return new Keyv("sqlite://database/database.sqlite", { namespace: `${contractAddress}-contractDB` });
 }

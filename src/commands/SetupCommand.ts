@@ -1,14 +1,12 @@
 import { ApplicationCommandSubCommandData, CommandInteraction, Constants, Guild } from "discord.js";
-import { setupLeaderboard } from "../replies/setupCommand/setupLeaderboard";
+import { setupLeaderboard } from "../replies/commandReplyHandlers/setupLeaderboardReplyHandler/setupLeaderboard";
 import { getAdminPermissions } from "../setup/getAdminPermissions";
 import { Command } from "../datamodel/Command";
 
 export enum SetupCommandNames {
     setup = "setup",
     leaderboard = "leaderboard",
-    contractAddress = "contractaddress",
-    transferTopic = "transfertopic",
-    deploymentBlock = "deploymentblock",
+    deployTransactionHash = "transactionhash",
 }
 
 const leaderboardSubCommand: ApplicationCommandSubCommandData = {
@@ -17,22 +15,10 @@ const leaderboardSubCommand: ApplicationCommandSubCommandData = {
     type: Constants.ApplicationCommandOptionTypes.SUB_COMMAND,
     options: [
         {
-            name: SetupCommandNames.contractAddress,
-            description: "The mint contract address you want to setup the leaderboard for.",
+            name: SetupCommandNames.deployTransactionHash,
+            description: "The transaction hash of your contract deployment.",
             type: Constants.ApplicationCommandOptionTypes.STRING,
             required: true,
-        }, 
-        {
-            name: SetupCommandNames.transferTopic,
-            description: "The transfer event topic identifier.",
-            type: Constants.ApplicationCommandOptionTypes.STRING,
-            required: true,
-        },
-        {
-            name: SetupCommandNames.deploymentBlock,
-            description: "The number of the block where your contract was deployed with.",
-            type: Constants.ApplicationCommandOptionTypes.INTEGER,
-            required: true
         }
     ]
 };

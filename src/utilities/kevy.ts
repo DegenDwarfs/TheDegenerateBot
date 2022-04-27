@@ -7,6 +7,8 @@ export enum DatabaseKeys {
     leaderboardIsConfigured = "leaderboardIsConfigured",
     leaderboardIsNotReady = "leaderboardIsNotReady",
     leaderboard = "leaderboard",
+    abi = "abi",
+    totalSupply = "totalSupply",
 }
 
 export function timezonesDB(guildID: string): Keyv {

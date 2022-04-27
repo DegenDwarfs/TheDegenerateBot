@@ -17,22 +17,6 @@ export function backButton(id: HelpButton): MessageButton {
     .setEmoji("↩️");
 }
 
-export function previousButton(id: HelpButton): MessageButton {
-    return new MessageButton()
-    .setCustomId(id)
-    .setLabel(HelpButton.previous)
-    .setStyle(Constants.MessageButtonStyles.PRIMARY)
-    .setEmoji("◀️");
-}
-
-export function nextButton(id: HelpButton): MessageButton {
-    return new MessageButton()
-    .setCustomId(id)
-    .setLabel(HelpButton.next)
-    .setStyle(Constants.MessageButtonStyles.PRIMARY)
-    .setEmoji("▶️");
-}
-
 export function doneButton(): MessageButton {
     return new MessageButton()
     .setCustomId(HelpButton.done)

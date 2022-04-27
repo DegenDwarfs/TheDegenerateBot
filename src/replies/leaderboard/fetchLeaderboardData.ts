@@ -1,9 +1,9 @@
-import { contractDB, DatabaseKeys } from "../../../utilities/kevy";
-import { LogTopic, makeTransactionFilter, provider } from "../../../utilities/ethers";
+import { contractDB, DatabaseKeys } from "../../utilities/kevy";
+import { LogTopic, makeTransactionFilter, provider } from "../../utilities/ethers";
 import { LeaderboardEntry } from "src/datamodel/LeaderboardEntry";
 import { Log } from "@ethersproject/abstract-provider";
 import { BigNumber, ethers } from "ethers";
-import { log as logToConsole } from "../../../utilities/log";
+import { log as logToConsole } from "../../utilities/log";
 
 function processTransferLog(leaderboard: LeaderboardEntry[], entry: Log) {
     const from = BigNumber.from(entry.topics[1]).toHexString();
@@ -38,11 +38,18 @@ function processTransferLogs(leaderboard: LeaderboardEntry[], logs: Log[]) {
     return leaderboard;
 }
 
+function sortAndFilter(leaderboard: LeaderboardEntry[]): LeaderboardEntry[] {
+    const filteredLeaderboard = leaderboard.filter(entry => entry.tokens.length > 0);
+    return filteredLeaderboard.sort(
+        (left, right) => (left.tokens.length < right.tokens.length) ? 1 : (left.tokens.length > right.tokens.length) ? -1 : 0
+    );
+}
+
 async function onTransfer(log: Log) {
     logToConsole(`@Teufel: Transaction event triggered for address: ${log.address}`); // Will remove this later on, but need to know if its actually working
     const leaderboard = await contractDB(log.address).get(DatabaseKeys.leaderboard) as LeaderboardEntry[];
     processTransferLog(leaderboard, log);
-    await contractDB(log.address).set(DatabaseKeys.leaderboard, leaderboard);
+    await contractDB(log.address).set(DatabaseKeys.leaderboard, sortAndFilter(leaderboard));
     const currentBlockNumber = provider.getBlockNumber();
     await contractDB(log.address).set(DatabaseKeys.blockNumber, currentBlockNumber);
 }
@@ -70,7 +77,7 @@ export async function fetchLeaderboardData(contractAddress: string) {
         }
     } while (currentBlock < mostRecentBlock);
 
-    await contractDB(contractAddress).set(DatabaseKeys.leaderboard, leaderboard);
+    await contractDB(contractAddress).set(DatabaseKeys.leaderboard, sortAndFilter(leaderboard));
     await contractDB(contractAddress).set(DatabaseKeys.blockNumber, mostRecentBlock);
     await contractDB(contractAddress).set(DatabaseKeys.leaderboardIsNotReady, false);
 

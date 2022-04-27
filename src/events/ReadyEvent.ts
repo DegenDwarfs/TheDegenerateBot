@@ -4,8 +4,8 @@ import { Event } from "../datamodel/Event";
 import { setStatus } from "../setup/setStatus";
 import { setGuildCommands } from "../setup/setGuildCommands";
 import { setCollection } from "../setup/setCollection";
-import { fetchLeaderboardData } from "../replies/commandReplyHandlers/setupLeaderboardReplyHandler/fetchLeaderboardData";
 import { database, DatabaseKeys } from "../utilities/kevy";
+import { fetchLeaderboardData } from "../replies/leaderboard/fetchLeaderboardData";
 
 export const ReadyEvent: Event = {
     name: Constants.Events.CLIENT_READY,

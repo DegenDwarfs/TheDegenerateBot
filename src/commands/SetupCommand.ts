@@ -1,5 +1,5 @@
 import { ApplicationCommandSubCommandData, CommandInteraction, Constants, Guild } from "discord.js";
-import { setupLeaderboard } from "../replies/commandReplyHandlers/setupLeaderboardReplyHandler/setupLeaderboard";
+import { handleSetupLeaderboardInteraction } from "../replies/leaderboard/handleSetupLeaderboardInteraction";
 import { getAdminPermissions } from "../setup/getAdminPermissions";
 import { Command } from "../datamodel/Command";
 
@@ -34,7 +34,7 @@ export const SetupCommand: Command = {
     execute: async (interaction: CommandInteraction) => {
         switch (interaction.options.getSubcommand()) {
             case SetupCommandNames.leaderboard:
-                setupLeaderboard(interaction);
+                handleSetupLeaderboardInteraction(interaction);
                 break;
 
             default:

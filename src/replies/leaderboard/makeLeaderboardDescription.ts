@@ -17,17 +17,33 @@ function makeRank(index: number): string {
     return rank;
 }
 
-function makeAddress(address: string, isLong: boolean): string {
-    if (isLong) {
-        let sAddress = address;
-        while (sAddress.length < 42) sAddress += " ";
-        return sAddress;
+function makeAddress(entry: LeaderboardEntry, isLong: boolean): string {
+    if (entry.ens !== null) {
+        if (isLong) {
+            let address = entry.ens;
+            while (address.length < 42) address += " ";
+            return address;
+        } else {
+            if (entry.ens.length <= 8) {
+                let address = entry.ens;
+                while (address.length < 8) address += " ";
+                return address;
+            } else {
+                return `${entry.ens.substring(0, 5)}...`;
+            }
+        }
+    } else {
+        if (isLong) {
+            let address = entry.address;
+            while (address.length < 42) address += " ";
+            return address;
+        }
+        return `${entry.address.substring(0, 3)}...${entry.address.substring(entry.address.length - 2)}`;
     }
-    return `${address.substring(0, 3)}...${address.substring(address.length - 2)}`;
 }
 
-function makeOpenSeaAddress(address: string): string {
-    return `[${makeAddress(address, true)}](https://opensea.io/${address})`;
+function makeOpenSeaAddress(entry: LeaderboardEntry): string {
+    return `[${makeAddress(entry, true)}](https://opensea.io/${entry.ens !== null ? entry.ens : entry.address})`;
 }
 
 function makeQuantity(quantity: number): string {
@@ -49,7 +65,7 @@ function makePercentage(quantity: number, totalSupply: number): string {
 
 function makeLeaderboardListEntry(entry: LeaderboardEntry, index: number, isLong: boolean, totalSupply: number): string {
     const rank = makeRank(index);
-    const address = makeAddress(entry.address, isLong);
+    const address = makeAddress(entry, isLong);
     const quantity = makeQuantity(entry.tokens.length);
     const percentage = makePercentage(entry.tokens.length, totalSupply);
     return `${rank}     ${address}     ${quantity}     ${percentage}\n`;
@@ -57,7 +73,7 @@ function makeLeaderboardListEntry(entry: LeaderboardEntry, index: number, isLong
 
 function makeOpenSeaLeaderboardListEntry(entry: LeaderboardEntry, index: number): string {
     const rank = makeRank(index);
-    const address = makeOpenSeaAddress(entry.address);
+    const address = makeOpenSeaAddress(entry);
     return `#${rank}: ${address}\n`;
 }
 

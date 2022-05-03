@@ -6,9 +6,16 @@ import { BigNumber, ethers } from "ethers";
 import { log as logToConsole } from "../../utilities/log";
 
 function processTransferLog(leaderboard: LeaderboardEntry[], entry: Log) {
-    const from = BigNumber.from(entry.topics[1]).toHexString();
-    const to = BigNumber.from(entry.topics[2]).toHexString();
+    let from = BigNumber.from(entry.topics[1]).toHexString();
+    let to = BigNumber.from(entry.topics[2]).toHexString();
     const tokenId = BigNumber.from(entry.topics[3]).toNumber();
+
+    while (from.length < 42) {
+        from = from.slice(0, 2) + "0" + from.slice(2);
+    }
+    while (to.length < 42) {
+        to = to.slice(0, 2) + "0" + to.slice(2);
+    }
     
     const sender = leaderboard.find(
         (entry) => entry.address === from
@@ -23,7 +30,7 @@ function processTransferLog(leaderboard: LeaderboardEntry[], entry: Log) {
         (entry) => entry.address === to
     );
     if (receiver === undefined) {
-        leaderboard.push({ address: to, tokens: [tokenId] });
+        leaderboard.push({ address: to, tokens: [tokenId], ens: null });
     } else {
         const index = receiver.tokens.indexOf(tokenId);
         if (index === -1) receiver.tokens.push(tokenId);
@@ -68,14 +75,18 @@ export async function fetchLeaderboardData(contractAddress: string) {
             const offset = 1000;
             const tokenTransfers: Log[] = await provider.getLogs(makeTransactionFilter(contractAddress, currentBlock, offset));
             currentBlock += offset;
-            leaderboard = processTransferLogs(leaderboard, tokenTransfers);
+            leaderboard = await processTransferLogs(leaderboard, tokenTransfers);
         } catch {
             const offset = 100;
             const tokenTransfers: Log[] = await provider.getLogs(makeTransactionFilter(contractAddress, currentBlock, offset));
             currentBlock += offset;
-            leaderboard = processTransferLogs(leaderboard, tokenTransfers);
+            leaderboard = await processTransferLogs(leaderboard, tokenTransfers);
         }
     } while (currentBlock < mostRecentBlock);
+
+    for await (const entry of leaderboard) {
+        entry.ens = await provider.lookupAddress(entry.address);
+    }
 
     await contractDB(contractAddress).set(DatabaseKeys.leaderboard, sortAndFilter(leaderboard));
     await contractDB(contractAddress).set(DatabaseKeys.blockNumber, mostRecentBlock);

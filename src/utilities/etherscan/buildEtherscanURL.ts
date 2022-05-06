@@ -3,17 +3,19 @@ import { etherscanAPIKey } from "../dotenv";
 export enum Module {
     stats = "stats",
     gastracker = "gastracker",
-    account = "account"
+    account = "account",
+    contract = "contract",
 }
 
 export enum Action {
     tokensupply = "tokensupply",
     gasoracle = "gasoracle",
-    balance = "balance"
+    balance = "balance",
+    abi = "getabi",
 }
 
 export enum Tag {
-    latest = "latest"
+    latest = "latest",
 }
 
 export function buildEtherscanURL(

@@ -7,6 +7,8 @@ import { GasCommand } from "./commands/GasCommand";
 import { ReactionCommand } from "./commands/ReactionCommand";
 import { BalanceCommand } from "./commands/BalanceCommand";
 import { SecretHelpCommand } from "./commands/SecretHelpCommand";
+import { SetupCommand } from "./commands/SetupCommand";
+import { LeaderboardCommand } from "./commands/LeaderboardCommand";
 
 export const Commands: Command[] = [
     HelpCommand, 
@@ -14,7 +16,9 @@ export const Commands: Command[] = [
     TimezoneCommand, 
     GasCommand, 
     ReactionCommand,
-    SecretHelpCommand
+    SecretHelpCommand,
+    SetupCommand,
+    LeaderboardCommand
 ];
 export const DegenDwarfCommands: Command[] = Commands.concat([
     DwarfCommand, 

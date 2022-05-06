@@ -4,6 +4,7 @@ import { DegenDwarfCommands } from "../Commands";
 import { log } from "../utilities/log";
 import { checkForTranslationInteraction } from "../replies/messageReply/checkForTranslationInteraction";
 import { checkForHelpInteraction } from "../replies/helpCommand/checkForHelpInteraction";
+import { handleLeaderboardInteraction } from "../replies/leaderboard/handleLeaderboardInteraction";
 
 export const InteractionCreateEvent: Event = {
     name: Constants.Events.INTERACTION_CREATE,
@@ -22,6 +23,7 @@ export const InteractionCreateEvent: Event = {
         } else if (interaction.isButton()) {
             checkForTranslationInteraction(interaction);
             checkForHelpInteraction(interaction);
+            handleLeaderboardInteraction(interaction);
         }
     }
 };

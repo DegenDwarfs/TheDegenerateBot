@@ -3,12 +3,12 @@ import { LogTopic, makeTransactionFilter, provider } from "../../utilities/ether
 import { LeaderboardEntry } from "src/datamodel/LeaderboardEntry";
 import { Log } from "@ethersproject/abstract-provider";
 import { BigNumber, ethers } from "ethers";
-import { log as logToConsole } from "../../utilities/log";
 
-function processTransferLog(leaderboard: LeaderboardEntry[], entry: Log) {
+async function processTransferLog(leaderboard: LeaderboardEntry[], entry: Log) {
     let from = BigNumber.from(entry.topics[1]).toHexString();
     let to = BigNumber.from(entry.topics[2]).toHexString();
     const tokenId = BigNumber.from(entry.topics[3]).toNumber();
+    const leaderboardIsConfigured: boolean = await contractDB(log.address).get(DatabaseKeys.leaderboardIsConfigured) as boolean;
 
     while (from.length < 42) {
         from = from.slice(0, 2) + "0" + from.slice(2);
@@ -30,7 +30,9 @@ function processTransferLog(leaderboard: LeaderboardEntry[], entry: Log) {
         (entry) => entry.address === to
     );
     if (receiver === undefined) {
-        leaderboard.push({ address: to, tokens: [tokenId], ens: null });
+        let ens: string | null = null;
+        if (leaderboardIsConfigured) ens = await provider.lookupAddress(to);
+        leaderboard.push({ address: to, tokens: [tokenId], ens: ens });
     } else {
         const index = receiver.tokens.indexOf(tokenId);
         if (index === -1) receiver.tokens.push(tokenId);
@@ -53,12 +55,22 @@ function sortAndFilter(leaderboard: LeaderboardEntry[]): LeaderboardEntry[] {
 }
 
 async function onTransfer(log: Log) {
-    logToConsole(`@Teufel: Transaction event triggered for address: ${log.address}`); // Will remove this later on, but need to know if its actually working
     const leaderboard = await contractDB(log.address).get(DatabaseKeys.leaderboard) as LeaderboardEntry[];
     processTransferLog(leaderboard, log);
     await contractDB(log.address).set(DatabaseKeys.leaderboard, sortAndFilter(leaderboard));
     const currentBlockNumber = provider.getBlockNumber();
     await contractDB(log.address).set(DatabaseKeys.blockNumber, currentBlockNumber);
+}
+
+async function lookupENSNames(contractAddress: string) {
+    const leaderboard = await contractDB(contractAddress).get(DatabaseKeys.leaderboard) as LeaderboardEntry[];
+
+    for await (const entry of leaderboard) {
+        entry.ens = await provider.lookupAddress(entry.address);
+        await contractDB(contractAddress).set(DatabaseKeys.leaderboard, leaderboard);
+    }
+
+    await contractDB(contractAddress).set(DatabaseKeys.leaderboard, sortAndFilter(leaderboard));
 }
 
 export async function fetchLeaderboardData(contractAddress: string) {
@@ -71,6 +83,7 @@ export async function fetchLeaderboardData(contractAddress: string) {
     if (leaderboard === undefined) leaderboard = [];
 
     do {
+        console.log(currentBlock);
         try {
             const offset = 1000;
             const tokenTransfers: Log[] = await provider.getLogs(makeTransactionFilter(contractAddress, currentBlock, offset));
@@ -83,10 +96,6 @@ export async function fetchLeaderboardData(contractAddress: string) {
             leaderboard = await processTransferLogs(leaderboard, tokenTransfers);
         }
     } while (currentBlock < mostRecentBlock);
-
-    for await (const entry of leaderboard) {
-        entry.ens = await provider.lookupAddress(entry.address);
-    }
 
     await contractDB(contractAddress).set(DatabaseKeys.leaderboard, sortAndFilter(leaderboard));
     await contractDB(contractAddress).set(DatabaseKeys.blockNumber, mostRecentBlock);
@@ -101,4 +110,6 @@ export async function fetchLeaderboardData(contractAddress: string) {
         },
         onTransfer
     );
+
+    lookupENSNames(contractAddress);
 }

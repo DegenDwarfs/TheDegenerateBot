@@ -1,6 +1,6 @@
 import { ApplicationCommandPermissionData, Constants, Guild } from "discord.js";
 
-export async function getAdminPermissions(guild: Guild) {
+export async function getAdminPermissions(guild: Guild): Promise<ApplicationCommandPermissionData[]> {
     const permissions: ApplicationCommandPermissionData[] = [
         {
             id: guild.roles.everyone.id,

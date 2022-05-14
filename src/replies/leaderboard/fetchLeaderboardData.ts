@@ -8,7 +8,7 @@ async function processTransferLog(leaderboard: LeaderboardEntry[], entry: Log) {
     let from = BigNumber.from(entry.topics[1]).toHexString();
     let to = BigNumber.from(entry.topics[2]).toHexString();
     const tokenId = BigNumber.from(entry.topics[3]).toNumber();
-    const leaderboardIsConfigured: boolean = await contractDB(log.address).get(DatabaseKeys.leaderboardIsConfigured) as boolean;
+    const leaderboardIsReady = !(await contractDB(entry.address).get(DatabaseKeys.leaderboardIsNotReady) as boolean);
 
     while (from.length < 42) {
         from = from.slice(0, 2) + "0" + from.slice(2);
@@ -31,7 +31,7 @@ async function processTransferLog(leaderboard: LeaderboardEntry[], entry: Log) {
     );
     if (receiver === undefined) {
         let ens: string | null = null;
-        if (leaderboardIsConfigured) ens = await provider.lookupAddress(to);
+        if (leaderboardIsReady) ens = await provider.lookupAddress(to);
         leaderboard.push({ address: to, tokens: [tokenId], ens: ens });
     } else {
         const index = receiver.tokens.indexOf(tokenId);
@@ -56,7 +56,7 @@ function sortAndFilter(leaderboard: LeaderboardEntry[]): LeaderboardEntry[] {
 
 async function onTransfer(log: Log) {
     const leaderboard = await contractDB(log.address).get(DatabaseKeys.leaderboard) as LeaderboardEntry[];
-    processTransferLog(leaderboard, log);
+    await processTransferLog(leaderboard, log);
     await contractDB(log.address).set(DatabaseKeys.leaderboard, sortAndFilter(leaderboard));
     const currentBlockNumber = provider.getBlockNumber();
     await contractDB(log.address).set(DatabaseKeys.blockNumber, currentBlockNumber);

@@ -110,5 +110,9 @@ export async function handleLeaderboardInteraction(interaction: ButtonInteractio
         default:
             return;
     }
-    return await interaction.update(reply);
+    return await interaction.update({
+        content: reply.content,
+        embeds: reply.embeds,
+        components: reply.components
+    });
 }

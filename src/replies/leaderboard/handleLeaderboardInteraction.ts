@@ -8,6 +8,21 @@ import { makeLeaderboardReply } from "./makeLeaderboardReply";
 export async function handleLeaderboardInteraction(interaction: ButtonInteraction) {
     if (!interaction.inGuild()) return await interaction.reply(NotInGuildReply);
 
+    const interactionID = interaction.customId;
+    if (!(interactionID === ButtonLabel.ten 
+        || interactionID === ButtonLabel.twenty
+        || interactionID === ButtonLabel.fifty
+        || interactionID === ButtonLabel.hundred
+        || interactionID === ButtonLabel.first
+        || interactionID === ButtonLabel.previous
+        || interactionID === ButtonLabel.next
+        || interactionID === ButtonLabel.last
+        || interactionID === ButtonLabel.opensea
+        || interactionID === ButtonLabel.range
+        )) {
+        return;
+    }
+
     const contractAddress = await database(interaction.guildId).get(DatabaseKeys.contractAddress);
 
     const actionRows = interaction.message.components as MessageActionRow[];

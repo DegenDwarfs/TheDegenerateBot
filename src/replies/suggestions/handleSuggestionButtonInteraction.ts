@@ -62,7 +62,7 @@ export async function handleSuggestionButtonInteraction(interaction: ButtonInter
         return message.content.startsWith(selection + ":");
     };
 
-    const collector = interaction.channel?.createMessageCollector({ filter, time: 1000 * 60 * 5, max: 1 });
+    const collector = interaction.channel?.createMessageCollector({ filter, time: 1000 * 60 * 5, maxProcessed: 1 });
 
     collector?.on("collect", async m => {
         const reason = m.content.replace(`${selection}:`, "").trim();

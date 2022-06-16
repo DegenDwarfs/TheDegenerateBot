@@ -5,6 +5,8 @@ import {
     dwarfButton, 
     gasButton, 
     homeButton, 
+    leaderboardButton, 
+    suggestionButton, 
     timestampButton, 
     timezoneButton 
 } from "../../../datamodel/HelpPageButtons";
@@ -51,7 +53,9 @@ export const CommandsPage: HelpPage = {
             .addComponents(
                 timezoneButton(),
                 timestampButton(),
-                gasButton()
+                gasButton(),
+                leaderboardButton(),
+                suggestionButton()
             )
         ];
         if (isInDwarfGuild) {

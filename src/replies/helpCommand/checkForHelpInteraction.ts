@@ -14,6 +14,8 @@ import { SecretMainPage } from "../secretHelpCommand/SecretMainPage";
 import { SecretFeaturesPage } from "../secretHelpCommand/SecretFeaturesPage";
 import { SecretCommandsPage } from "../secretHelpCommand/SecretCommandsPage";
 import { ReactionPage } from "../secretHelpCommand/commandPages/ReactionPage";
+import { LeaderboardPage } from "./helpPages/commandPages/LeaderboardPage";
+import { SuggestionsPage } from "./helpPages/commandPages/SuggestionPage";
 
 export function checkForHelpInteraction(interaction: ButtonInteraction) {
     const isAdmin = (interaction.member as GuildMember).permissions.has("ADMINISTRATOR") as boolean;
@@ -56,6 +58,18 @@ export function checkForHelpInteraction(interaction: ButtonInteraction) {
             interaction.update({ 
                 embeds: GasPage.embed(isAdmin, isInDwarfGuild), 
                 components: GasPage.buttonRows(isAdmin, isInDwarfGuild) 
+            });
+            break;
+        case HelpButton.leaderboard:
+            interaction.update({ 
+                embeds: LeaderboardPage.embed(isAdmin, isInDwarfGuild), 
+                components: LeaderboardPage.buttonRows(isAdmin, isInDwarfGuild) 
+            });
+            break;
+        case HelpButton.suggestion:
+            interaction.update({ 
+                embeds: SuggestionsPage.embed(isAdmin, isInDwarfGuild), 
+                components: SuggestionsPage.buttonRows(isAdmin, isInDwarfGuild) 
             });
             break;
         case HelpButton.dwarf:

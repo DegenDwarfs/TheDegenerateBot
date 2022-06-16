@@ -24,6 +24,8 @@ export enum HelpButton {
     secretHome = "Secret Home",
     secretCommands = "Secret Commands",
     secretFeatures = "Secret Features",
+    leaderboard = "Leaderboard",
+    suggestion = "Suggestion"
 }
 
 export enum ButtonLabel {

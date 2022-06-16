@@ -28,6 +28,13 @@ export const LeaderboardSetupDoneReply: InteractionReplyOptions = {
     components: []
 };
 
+export const LeaderboardSetupInvalidTransactionHashReply: InteractionReplyOptions = {
+    content: "The given transaction hash is invalid.",
+    ephemeral: true,
+    embeds: [],
+    components: []
+};
+
 export const LeaderboardSetupInProcessReply: InteractionReplyOptions = {
     content: "Your interaction was received. The leaderboard setup started. This will likely take some time.",
     ephemeral: true,

@@ -23,3 +23,13 @@ export function makeTransactionFilter(address: string, fromBlock: number, offset
         ]
     };
 }
+
+export function makeMintFilter(address: string): Filter {
+    return {
+        address: address,
+        topics: [
+            ethers.utils.id(LogTopic.transfer),
+            ethers.utils.hexZeroPad("0x0", 32)
+        ]
+    };
+}

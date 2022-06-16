@@ -9,6 +9,15 @@ export enum DatabaseKeys {
     leaderboard = "leaderboard",
     abi = "abi",
     totalSupply = "totalSupply",
+    marketplaceChannel = "marketplaceChannel",
+}
+
+export enum SuggestionsDatabaseKeys {
+    suggestions = "suggestions",
+    publicSuggestionsChannelID = "publicSuggestionsChannelID",
+    privateSuggestionsChannelID = "privateSuggestionsChannelID",
+    ratelimit = "ratelimit",
+    specialUnratedRole = "specialUnratedRole",
 }
 
 export function timezonesDB(guildID: string): Keyv {
@@ -25,4 +34,8 @@ export function database(guildID: string): Keyv {
 
 export function contractDB(contractAddress: string): Keyv {
     return new Keyv("sqlite://database/database.sqlite", { namespace: `${contractAddress}-contractDB` });
+}
+
+export function suggestionsDB(guildID: string): Keyv {
+    return new Keyv("sqlite://database/database.sqlite", { namespace: `${guildID}-suggestionsDB` });
 }

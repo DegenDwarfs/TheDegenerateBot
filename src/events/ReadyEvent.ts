@@ -1,4 +1,4 @@
-import { Client, Constants } from "discord.js";
+import { Client, Constants, GuildTextBasedChannel } from "discord.js";
 import { log } from "../utilities/log";
 import { Event } from "../datamodel/Event";
 import { setStatus } from "../setup/setStatus";
@@ -7,6 +7,7 @@ import { setCollection } from "../setup/setCollection";
 import { database, DatabaseKeys } from "../utilities/kevy";
 import { fetchLeaderboardData } from "../replies/leaderboard/fetchLeaderboardData";
 import { fetchAuthToken } from "../utilities/discordAPI/fetchAuthToken";
+import { setupMarketplaceEventListener } from "../replies/marketplace/setupMarketplaceEventListener";
 
 export const ReadyEvent: Event = {
     name: Constants.Events.CLIENT_READY,
@@ -28,6 +29,11 @@ export const ReadyEvent: Event = {
             setGuildCommands(guild, token);
             const contractAddress = await database(guild.id).get(DatabaseKeys.contractAddress);
             fetchLeaderboardData(contractAddress);
+
+            const marketplaceChannel: GuildTextBasedChannel | undefined = await database(guild.id).get(DatabaseKeys.marketplaceChannel) as GuildTextBasedChannel | undefined;
+            if (marketplaceChannel !== undefined) {
+                await setupMarketplaceEventListener(marketplaceChannel);
+            }
         });
 
         log(`${client.user.username} is online.`);

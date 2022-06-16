@@ -9,6 +9,7 @@ export enum DatabaseKeys {
     leaderboard = "leaderboard",
     abi = "abi",
     totalSupply = "totalSupply",
+    marketplaceChannel = "marketplaceChannel",
 }
 
 export enum SuggestionsDatabaseKeys {

@@ -9,11 +9,13 @@ import { handleSetupLeaderboardInteraction } from "../replies/leaderboard/handle
 import { getAdminPermissions } from "../setup/getAdminPermissions";
 import { Command } from "../datamodel/Command";
 import { handleSetupAdditionalSuggestionFeaturesInteraction, handleSetupPrivateSuggestionChannelInteraction, handleSetupPublicSuggestionChannelInteraction } from "../replies/suggestions/handleSetupSuggestionInteractions";
+import { handleSetupMarketplaceInteraction } from "../replies/marketplace/handleSetupMarketplaceInteraction";
 
 export enum SetupCommandNames {
     setup = "setup",
     leaderboard = "leaderboard",
     deployTransactionHash = "transactionhash",
+
 
     suggestions = "suggestions",
     privateSuggestions = "private",
@@ -21,6 +23,8 @@ export enum SetupCommandNames {
     additionalSuggestionsFeatures = "additions",
     rateLimit = "ratelimit",
     specialUnratedRole = "unlimited",
+
+    marketplace = "marketplace",
 }
 
 const leaderboardSubCommand: ApplicationCommandSubCommandData = {
@@ -78,13 +82,20 @@ const suggestionsSubCommandGroup: ApplicationCommandSubGroupData = {
     ]
 };
 
+const marketplaceSubComand: ApplicationCommandSubCommandData = {
+    name: SetupCommandNames.marketplace,
+    description: "Setup the marketplace.",
+    type: Constants.ApplicationCommandOptionTypes.SUB_COMMAND
+};
+
 export const SetupCommand: Command = {
     name: SetupCommandNames.setup,
     description: "Setup the bot and it's functionalities.",
     defaultPermission: false,
     options: [
         leaderboardSubCommand,
-        suggestionsSubCommandGroup
+        suggestionsSubCommandGroup,
+        marketplaceSubComand
     ],
     permissions: async (guild: Guild) => { return await getAdminPermissions(guild); },
     execute: async (interaction: CommandInteraction) => {
@@ -103,6 +114,10 @@ export const SetupCommand: Command = {
 
             case SetupCommandNames.additionalSuggestionsFeatures:
                 handleSetupAdditionalSuggestionFeaturesInteraction(interaction);
+                break;
+            
+            case SetupCommandNames.marketplace:
+                handleSetupMarketplaceInteraction(interaction);
                 break;
 
             default:

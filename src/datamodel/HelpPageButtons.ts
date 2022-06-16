@@ -59,6 +59,20 @@ export function gasButton(id: HelpButton = HelpButton.gas): MessageButton {
     .setStyle(Constants.MessageButtonStyles.SECONDARY);
 }
 
+export function leaderboardButton(id: HelpButton = HelpButton.leaderboard): MessageButton {
+    return new MessageButton()
+    .setCustomId(id)
+    .setLabel(HelpButton.leaderboard)
+    .setStyle(Constants.MessageButtonStyles.SECONDARY);
+}
+
+export function suggestionButton(id: HelpButton = HelpButton.suggestion): MessageButton {
+    return new MessageButton()
+    .setCustomId(id)
+    .setLabel(HelpButton.suggestion)
+    .setStyle(Constants.MessageButtonStyles.SECONDARY);
+}
+
 export function dwarfButton(id: HelpButton = HelpButton.dwarf): MessageButton {
     return new MessageButton()
     .setCustomId(id)

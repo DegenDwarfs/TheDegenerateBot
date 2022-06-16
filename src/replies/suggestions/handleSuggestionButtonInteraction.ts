@@ -6,6 +6,15 @@ import { Suggestion, SuggestionsButtonOptionIDs } from "./handleSuggestionModal"
 export async function handleSuggestionButtonInteraction(interaction: ButtonInteraction) {
     if (!interaction.inGuild() || interaction.guild === null) return;
 
+    const buttonID = interaction.customId;
+    if (!(
+        buttonID === SuggestionsButtonOptionIDs.accept || 
+        buttonID === SuggestionsButtonOptionIDs.consider || 
+        buttonID === SuggestionsButtonOptionIDs.decline || 
+        buttonID === SuggestionsButtonOptionIDs.delete)) {
+            return;
+        }
+
     const db = suggestionsDB(interaction.guildId);
     const suggestions = await db.get(SuggestionsDatabaseKeys.suggestions) as Suggestion[];
     const suggestion = suggestions.find((s: Suggestion) => s.privateMessageID === interaction.message.id);
@@ -47,6 +56,7 @@ export async function handleSuggestionButtonInteraction(interaction: ButtonInter
                 ],
                 components: []
             });
+            await db.set(SuggestionsDatabaseKeys.suggestions, suggestions.splice(suggestions.indexOf(suggestion), 1));
             return;
     
         default:

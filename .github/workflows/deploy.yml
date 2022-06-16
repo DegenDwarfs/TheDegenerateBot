@@ -32,6 +32,8 @@ jobs:
             -e ETHERSCAN_API_KEY=${{ secrets.ETHERSCAN_API_KEY }} \
             -e DEGEN_DWARF_DISCORD_GUILD_ID=${{ secrets.DEGEN_DWARF_DISCORD_GUILD_ID }} \
             -e DM_LOG_USER_ID=${{ secrets.DM_LOG_USER_ID }} \
+            -e CLIENT_ID=${{ secrets.CLIENT_ID }} \
+            -e CLIENT_SECRET=${{ secrets.CLIENT_SECRET }} \
             --name ${{ secrets.CONTAINER_NAME }} \
             --mount type=bind,source=/bot/database,target=/usr/src/bot/database \
             -d --pull=always ghcr.io/54657566656c/thedegenerate:latest

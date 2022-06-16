@@ -10,15 +10,21 @@ import {
     LeaderboardSetupInProcessReply,
     NoContractAddressReply,
     UnableToFetchABIReply,
-    LeaderboardSetupDoneReply
+    LeaderboardSetupDoneReply,
+    LeaderboardSetupInvalidTransactionHashReply
 } from "./leaderboardReplies";
 import { BigNumber, Contract } from "ethers";
+
+
+export const transactionHashRegEx = new RegExp("0x[0-0a-zA-Z]{64}");
 
 export async function handleSetupLeaderboardInteraction(interaction: CommandInteraction) {
     if (!interaction.inGuild()) return await interaction.reply(NotInGuildReply);
 
     const tranactionHash = interaction.options.getString(SetupCommandNames.deployTransactionHash);
     if (tranactionHash === null) return await interaction.reply(NoTransactionHashReply);
+
+    if (!transactionHashRegEx.test(tranactionHash)) return await interaction.reply(LeaderboardSetupInvalidTransactionHashReply);
 
     await interaction.reply(LeaderboardSetupInProcessReply);
 

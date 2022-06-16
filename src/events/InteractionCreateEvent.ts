@@ -5,6 +5,9 @@ import { log } from "../utilities/log";
 import { checkForTranslationInteraction } from "../replies/messageReply/checkForTranslationInteraction";
 import { checkForHelpInteraction } from "../replies/helpCommand/checkForHelpInteraction";
 import { handleLeaderboardInteraction } from "../replies/leaderboard/handleLeaderboardInteraction";
+import { handleSuggestionModal } from "../replies/suggestions/handleSuggestionModal";
+import { SuggestionInteractionIDs } from "../replies/suggestions/handleSuggestionInteraction";
+import { handleSuggestionButtonInteraction } from "../replies/suggestions/handleSuggestionButtonInteraction";
 
 export const InteractionCreateEvent: Event = {
     name: Constants.Events.INTERACTION_CREATE,
@@ -24,6 +27,16 @@ export const InteractionCreateEvent: Event = {
             checkForTranslationInteraction(interaction);
             checkForHelpInteraction(interaction);
             handleLeaderboardInteraction(interaction);
+            handleSuggestionButtonInteraction(interaction);
+        } else if (interaction.isModalSubmit()) {
+            switch (interaction.customId) {
+                case SuggestionInteractionIDs.id:
+                    handleSuggestionModal(interaction);
+                    break;
+
+                default:
+                    break;
+            }
         }
     }
 };
